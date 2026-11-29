@@ -7,7 +7,7 @@ var dash_direction : Vector3
 @export var idle_state : State
 
 func enter() -> void:
-	dash_timer = 3.0
+	dash_timer = 2.5
 	dash_direction = parent.model.transform.basis.z
 	dash_timer = dash_duration
 	parent.play_animation(&"Dash")

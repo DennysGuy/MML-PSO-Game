@@ -12,6 +12,10 @@ var locked_on_enemy : TestEnemy = null
 var current_animation : String  = &""
 @export_group("Player Stats")
 @export var dash_speed : float = 120.0
+@export var swing_friction : float = 20.0
+
+@export_group("Utilities")
+@export var state_timer : Timer
 
 func _ready() -> void:
 	camera.current = is_multiplayer_authority()

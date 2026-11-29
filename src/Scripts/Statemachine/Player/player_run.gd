@@ -2,10 +2,11 @@ class_name PlayerRun extends State
 
 @export var idle_state : State
 @export var dash_state : State
+@export var sword_swing_1 : State
 var deceleration : float = 10.0
 
 func enter() -> void:
-	parent.play_animation(&"Run 2")
+	parent.play_animation(&"Run")
 
 func exit() -> void:
 	pass
@@ -18,6 +19,8 @@ func process_frame(_delta: float) -> State:
 
 
 func process_physics(_delta: float) -> State:
+	if Input.is_action_just_pressed("main_weapon_attack"):
+		return sword_swing_1
 	
 	if Input.is_action_just_pressed("jump"):
 		return dash_state

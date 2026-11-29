@@ -10,6 +10,11 @@ extends Node
 var gravity = ProjectSettings.get_setting("physics/2d/default_gravity")
 
 var parent
+@export var buffer_time : float = 60
+var buffer_timer : float
+@export var state_time : float = 60
+
+var relevant_button_pressed : bool = false
 
 func enter() -> void:
 	parent.animation_player.play(animation_name)
