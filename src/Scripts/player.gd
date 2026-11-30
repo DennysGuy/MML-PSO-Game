@@ -189,3 +189,14 @@ func play_animation(animation_name : String) -> void:
 @rpc("authority", "call_remote", "reliable")
 func sync_animation(animation_name: StringName):
 	animation_player.play(animation_name)
+
+func rotate_player_to_locked_on_target() -> void:
+	if !locked_on_enemy:
+		print("No enemy to lock on to!")
+		return
+	
+	var direction = (locked_on_enemy.global_position - global_position).normalized()
+	var target_angle = atan2(direction.x, direction.z)
+	
+	model.rotation.y = target_angle
+	

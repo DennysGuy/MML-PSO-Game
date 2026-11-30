@@ -8,6 +8,7 @@ func enter() -> void:
 	parent.play_animation(&"Swing3")
 	parent.state_timer.wait_time = parent.animation_player.current_animation_length
 	parent.state_timer.start()
+	parent.rotate_player_to_locked_on_target()
 	dash_direction = parent.model.transform.basis.z
 func exit() -> void:
 	relevant_button_pressed = false
