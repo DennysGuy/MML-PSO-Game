@@ -4,7 +4,12 @@ class_name Entity extends CharacterBody3D
 @export var state_machine : StateMachine
 @export var model: Node3D
 
+@export_group("States")
+@export var hurt_state : State
+@export var dead_state : State
+
 @export_group("Entity Stats")
+@export var health : int = 100
 @export var move_speed : float = 8.0
 @export var acceleration : float = 20.0
 @export var deceleration : float = 120.0
@@ -12,5 +17,41 @@ class_name Entity extends CharacterBody3D
 @export var jump_impulse : float = 12.0
 @export var gravity : float = -30.0
 
+@export_group("Utilities")
+@export var hurt_box : HurtBox
+@export var hit_box : HitBox
+
+var can_hurt : bool = true
+
 @export_group("Entity Animation")
 @export var animation_player : AnimationPlayer
+var current_animation : String  = &""
+
+func play_animation(animation_name : String) -> void:
+	if current_animation == animation_name:
+		return
+	
+	current_animation = animation_name
+	
+	animation_player.play(animation_name)
+	sync_animation.rpc(animation_name)
+	
+@rpc("authority", "call_remote", "reliable")
+func sync_animation(animation_name: StringName):
+	animation_player.play(animation_name)
+
+@rpc
+func sync_pos(pos:Vector3) -> void:
+	global_position = pos
+
+func damage(value : int) -> void:
+	
+	if !can_hurt:
+		return
+	
+	health -= value
+	
+	if health <= 0:
+		state_machine.change_state(dead_state)
+	else:
+		state_machine.change_state(hurt_state)

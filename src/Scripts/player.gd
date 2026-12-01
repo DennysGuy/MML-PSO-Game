@@ -9,7 +9,7 @@ var camera_input_direction : Vector2 = Vector2.ZERO
 var last_movement_direction : Vector3 = Vector3.BACK
 
 var locked_on_enemy : TestEnemy = null
-var current_animation : String  = &""
+
 @export_group("Player Stats")
 @export var dash_speed : float = 120.0
 @export var swing_friction : float = 20.0
@@ -92,10 +92,6 @@ func _physics_process(delta: float) -> void:
 	var raw_camera_input := Input.get_vector("rotate_camera_left","rotate_camera_right","rotate_camera_up","rotate_camera_down")
 	camera_input_direction = raw_camera_input * joy_stick_sensivity
 	
-@rpc
-func sync_pos(pos:Vector3) -> void:
-	global_position = pos
-
 func set_lock_on_camera(delta: float) -> void:
 	if !is_instance_valid(locked_on_enemy):
 		locked_on_enemy = null
@@ -177,19 +173,6 @@ func switch_lock_on_target(direction : int) -> void:
 		print("Switched target to: ", locked_on_enemy)
 
 
-func play_animation(animation_name : String) -> void:
-	if current_animation == animation_name:
-		return
-	
-	current_animation = animation_name
-	
-	animation_player.play(animation_name)
-	sync_animation.rpc(animation_name)
-	
-@rpc("authority", "call_remote", "reliable")
-func sync_animation(animation_name: StringName):
-	animation_player.play(animation_name)
-
 func rotate_player_to_locked_on_target() -> void:
 	if !locked_on_enemy:
 		print("No enemy to lock on to!")
@@ -199,4 +182,9 @@ func rotate_player_to_locked_on_target() -> void:
 	var target_angle = atan2(direction.x, direction.z)
 	
 	model.rotation.y = target_angle
-	
+
+func enable_hit_box() -> void:
+	hit_box.monitoring = true
+
+func disable_hit_box() -> void:
+	hit_box.monitoring = false

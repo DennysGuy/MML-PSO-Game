@@ -3,12 +3,14 @@
 [ext_resource type="Script" uid="uid://bercy27pl74hc" path="res://src/Scripts/player.gd" id="1_3oybr"]
 [ext_resource type="Texture2D" uid="uid://7fmxdkojui10" path="res://Assets/Graphics/Models/LoveChann6-Attacks_LoveChan-BodyTexture.png" id="2_lxwd3"]
 [ext_resource type="Script" uid="uid://d34i45to0pyx" path="res://src/Scripts/Statemachine/statemachine.gd" id="3_51uf3"]
+[ext_resource type="PackedScene" uid="uid://c6avdccs8iyd3" path="res://src/Scenes/Utilities/HitBox.tscn" id="3_roufy"]
 [ext_resource type="Script" uid="uid://pitttwl2jkx7" path="res://src/Scripts/Statemachine/Player/player_idle.gd" id="4_qw5p0"]
 [ext_resource type="Script" uid="uid://bp58fo8csyxmr" path="res://src/Scripts/Statemachine/Player/player_run.gd" id="5_t5wo0"]
 [ext_resource type="Script" uid="uid://dmvebl5dsm5p0" path="res://src/Scripts/Statemachine/Player/player_dash.gd" id="7_iqpho"]
 [ext_resource type="Script" uid="uid://cfljpk5kh2pn0" path="res://src/Scripts/Statemachine/Player/player_sword_swing_1.gd" id="7_vq6xh"]
 [ext_resource type="Script" uid="uid://c0ikekg1jq7g4" path="res://src/Scripts/Statemachine/Player/player_sword_swing_2.gd" id="8_vq6xh"]
 [ext_resource type="Script" uid="uid://dpdb2obk6mtvp" path="res://src/Scripts/Statemachine/Player/player_sword_swing_3.gd" id="9_rtwmi"]
+[ext_resource type="PackedScene" uid="uid://bii0reklqadwi" path="res://src/Scenes/Utilities/HurtBox.tscn" id="11_wucfe"]
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_3oybr"]
 properties/0/path = NodePath("Model:rotation")
@@ -256,6 +258,10 @@ _surfaces = [{
 "vertex_data": PackedByteArray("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")
 }]
 blend_shape_mode = 0
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_wucfe"]
+radius = 0.18701172
+height = 1.0130615
 
 [sub_resource type="Animation" id="Animation_goovy"]
 resource_name = "Dash"
@@ -2448,6 +2454,23 @@ tracks/61/path = NodePath("rig/Skeleton3D:DEF-spine.006")
 tracks/61/interp = 1
 tracks/61/loop_wrap = true
 tracks/61/keys = PackedFloat32Array(0, 1, -0.16422315, 0.012518368, 0.020782024, 0.9861248, 0.033333335, 1, -0.16422315, 0.012518368, 0.020782024, 0.9861248, 0.06666667, 1, -0.1686142, -0.0011561164, 0.044399045, 0.984681, 0.1, 1, -0.17542522, -0.036539752, 0.10529728, 0.9781633, 0.13333334, 1, -0.17445141, -0.08440511, 0.1856887, 0.963308, 0.16666667, 1, -0.16217639, -0.13311706, 0.26298118, 0.941711, 0.2, 1, -0.14589857, -0.17022486, 0.31753105, 0.9213638, 0.23333333, 1, -0.13800731, -0.18481363, 0.33776322, 0.9125316, 0.33333334, 1, -0.13800731, -0.18481363, 0.33776322, 0.9125316)
+tracks/62/type = "method"
+tracks/62/imported = false
+tracks/62/enabled = true
+tracks/62/path = NodePath("..")
+tracks/62/interp = 1
+tracks/62/loop_wrap = true
+tracks/62/keys = {
+"times": PackedFloat32Array(0.16666667, 0.23333333),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [],
+"method": &"enable_hit_box"
+}, {
+"args": [],
+"method": &"disable_hit_box"
+}]
+}
 
 [sub_resource type="Animation" id="Animation_48efv"]
 resource_name = "Swing2"
@@ -2886,6 +2909,23 @@ tracks/61/path = NodePath("rig/Skeleton3D:DEF-spine.006")
 tracks/61/interp = 1
 tracks/61/loop_wrap = true
 tracks/61/keys = PackedFloat32Array(0, 1, -0.073399656, -0.21672827, 0.25604954, 0.93919116, 0.033333335, 1, -0.073399656, -0.21672828, 0.25604954, 0.9391912, 0.06666667, 1, -0.0777815, -0.19481593, 0.23184013, 0.9498669, 0.1, 1, -0.082784735, -0.14087449, 0.1695538, 0.971881, 0.13333334, 1, -0.077375025, -0.075376, 0.090820305, 0.9899916, 0.16666667, 1, -0.06344454, -0.021726552, 0.025928594, 0.9974119, 0.2, 1, -0.05541196, 5.1099445e-08, 8.399097e-08, 0.9984636, 0.33333334, 1, -0.05541204, 4.958356e-09, 4.7023123e-09, 0.9984636)
+tracks/62/type = "method"
+tracks/62/imported = false
+tracks/62/enabled = true
+tracks/62/path = NodePath("..")
+tracks/62/interp = 1
+tracks/62/loop_wrap = true
+tracks/62/keys = {
+"times": PackedFloat32Array(0.13333334, 0.23333333),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [],
+"method": &"enable_hit_box"
+}, {
+"args": [],
+"method": &"disable_hit_box"
+}]
+}
 
 [sub_resource type="Animation" id="Animation_d8rwe"]
 resource_name = "Swing3"
@@ -3324,6 +3364,23 @@ tracks/61/path = NodePath("rig/Skeleton3D:DEF-spine.006")
 tracks/61/interp = 1
 tracks/61/loop_wrap = true
 tracks/61/keys = PackedFloat32Array(0, 1, -0.0554119, 1.0281122e-08, -2.5441278e-08, 0.9984636)
+tracks/62/type = "method"
+tracks/62/imported = false
+tracks/62/enabled = true
+tracks/62/path = NodePath("..")
+tracks/62/interp = 1
+tracks/62/loop_wrap = true
+tracks/62/keys = {
+"times": PackedFloat32Array(0.3, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [],
+"method": &"enable_hit_box"
+}, {
+"args": [],
+"method": &"disable_hit_box"
+}]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_exnlf"]
 _data = {
@@ -3338,7 +3395,10 @@ _data = {
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_3oybr"]
 
-[node name="Player3D" type="CharacterBody3D" unique_id=263223335 node_paths=PackedStringArray("state_timer", "state_machine", "model", "animation_player")]
+[sub_resource type="BoxShape3D" id="BoxShape3D_70prv"]
+size = Vector3(0.57806396, 1.5026703, 0.6894531)
+
+[node name="Player3D" type="CharacterBody3D" unique_id=263223335 node_paths=PackedStringArray("state_timer", "state_machine", "model", "hurt_box", "hit_box", "animation_player")]
 script = ExtResource("1_3oybr")
 joy_stick_sensivity = 2.0
 dash_speed = 15.0
@@ -3350,6 +3410,8 @@ move_speed = 400.0
 acceleration = 10.0
 deceleration = 10.0
 rotation_speed = 30.0
+hurt_box = NodePath("HurtBox")
+hit_box = NodePath("Model/rig/Skeleton3D/BoneAttachment3D/HitBox")
 animation_player = NodePath("Model/AnimationPlayer")
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=132508279]
@@ -3369,190 +3431,190 @@ bones/0/name = "DEF-thigh.L"
 bones/0/parent = -1
 bones/0/rest = Transform3D(1, -1.865175e-14, 2.3841842e-07, 2.3205683e-08, -0.99525213, -0.097331725, 2.3728654e-07, 0.09733179, -0.9952515, 0.0896058, 0.9949041, -0.011508241)
 bones/0/enabled = true
-bones/0/position = Vector3(0.091971174, 0.8790515, -0.020456225)
-bones/0/rotation = Quaternion(0.9898016, 0.022295315, -0.060260683, 0.12713908)
-bones/0/scale = Vector3(1.0115961, 0.97720516, 1.0115962)
+bones/0/position = Vector3(0.06949617, 0.7337915, -0.09743849)
+bones/0/rotation = Quaternion(0.7208383, 0.21847256, -0.39752054, 0.5240604)
+bones/0/scale = Vector3(1.009789, 0.98070633, 1.009789)
 bones/1/name = "DEF-thigh.L.001"
 bones/1/parent = 0
 bones/1/rest = Transform3D(1, -6.217243e-15, 6.3282712e-15, 6.2172434e-15, 0.99999994, -2.9802322e-08, -6.3282712e-15, 2.980232e-08, 1, -9.53089e-09, 0.17845953, 4.7015067e-09)
 bones/1/enabled = true
 bones/1/position = Vector3(-9.53089e-09, 0.17845953, 4.7015067e-09)
-bones/1/rotation = Quaternion(1.862647e-09, 0.00048226456, 1.9564963e-08, 0.9999999)
-bones/1/scale = Vector3(1.0000001, 1, 1.0000006)
+bones/1/rotation = Quaternion(7.2736235e-08, -0.009582566, -5.5860784e-08, 0.9999541)
+bones/1/scale = Vector3(0.99999964, 1, 0.99999964)
 bones/2/name = "DEF-shin.L"
 bones/2/parent = 1
 bones/2/rest = Transform3D(1, -4.971116e-08, -0.00023264818, -4.8453832e-05, 0.9780267, -0.20847985, 0.00022754646, 0.20847984, 0.97802675, -9.530893e-09, 0.17845958, -1.35209e-09)
 bones/2/enabled = true
 bones/2/position = Vector3(-9.530893e-09, 0.17845958, -1.35209e-09)
-bones/2/rotation = Quaternion(0.44136518, 0.0003682922, -0.00020764703, 0.8973275)
-bones/2/scale = Vector3(0.9978999, 0.98292744, 1.02008)
+bones/2/rotation = Quaternion(0.3935014, -0.009632124, 0.004072251, 0.9192646)
+bones/2/scale = Vector3(0.99822474, 0.9888044, 1.0135351)
 bones/3/name = "DEF-shin.L.001"
 bones/3/parent = 2
 bones/3/rest = Transform3D(1, 1.632463e-12, 1.1732482e-10, -1.6324619e-12, 0.99999994, -1.1175872e-08, -1.1732482e-10, 1.1175871e-08, 1, -1.1684165e-09, 0.22523317, 1.9736035e-09)
 bones/3/enabled = true
 bones/3/position = Vector3(-1.1684165e-09, 0.22523317, 1.9736035e-09)
-bones/3/rotation = Quaternion(1.0535098e-07, 0.034312345, 1.30680595e-08, 0.99941117)
+bones/3/rotation = Quaternion(2.3691738e-08, 0.13280852, 5.1687126e-09, 0.99114174)
 bones/3/scale = Vector3(1, 0.99999994, 1)
 bones/4/name = "DEF-foot.L"
 bones/4/parent = 3
 bones/4/rest = Transform3D(0.9999999, -0.00015045742, -0.0003685347, 0.00035325225, 0.76217955, 0.6473655, 0.00018348868, -0.64736557, 0.7621796, -1.1741577e-09, 0.22523327, 8.1854523e-10)
 bones/4/enabled = true
 bones/4/position = Vector3(-1.1741577e-09, 0.22523327, 8.1854523e-10)
-bones/4/rotation = Quaternion(-0.58420783, 0.033907987, -0.0075234547, 0.8108606)
-bones/4/scale = Vector3(0.9907311, 0.9934394, 1.0161724)
+bones/4/rotation = Quaternion(-0.08436051, 0.13216555, 0.054081604, 0.98614955)
+bones/4/scale = Vector3(0.9923736, 1.0145309, 0.9933101)
 bones/5/name = "DEF-toe.L"
 bones/5/parent = 4
 bones/5/rest = Transform3D(-1, -0.00043950602, -0.00032291445, -4.0323357e-07, 0.5926864, -0.80543333, 0.0005453798, -0.8054332, -0.5926864, 1.2519195e-09, 0.20448555, -2.6702764e-09)
 bones/5/enabled = true
 bones/5/position = Vector3(1.2519195e-09, 0.20448555, -2.6702764e-09)
-bones/5/rotation = Quaternion(-0.00012334071, 0.8923989, -0.45124733, -0.00024315876)
-bones/5/scale = Vector3(0.9999629, 1.0000026, 1.0000362)
+bones/5/rotation = Quaternion(-7.9527534e-05, 0.8924286, -0.4511886, -0.00026530473)
+bones/5/scale = Vector3(0.9995809, 1.0000237, 1.0003979)
 bones/6/name = "DEF-thigh.R"
 bones/6/parent = -1
 bones/6/rest = Transform3D(1, 1.865175e-14, -2.3841842e-07, -2.3205683e-08, -0.99525213, -0.097331725, -2.3728654e-07, 0.09733179, -0.9952515, -0.0896058, 0.9949041, -0.011508241)
 bones/6/enabled = true
-bones/6/position = Vector3(-0.0858351, 0.874965, 0.0015680157)
-bones/6/rotation = Quaternion(0.6515474, 0.007626993, -0.021728443, 0.7582584)
-bones/6/scale = Vector3(1.0140772, 0.9724288, 1.0140772)
+bones/6/position = Vector3(-0.032381307, 0.74095607, 0.04979477)
+bones/6/rotation = Quaternion(0.879633, -0.023541687, -0.44004282, -0.17903614)
+bones/6/scale = Vector3(1.0082109, 0.9837783, 1.008211)
 bones/7/name = "DEF-thigh.R.001"
 bones/7/parent = 6
 bones/7/rest = Transform3D(1, 6.217243e-15, -6.3282712e-15, -6.2172434e-15, 0.99999994, -2.9802322e-08, 6.3282712e-15, 2.980232e-08, 1, 9.53089e-09, 0.17845953, 5.4296e-09)
 bones/7/enabled = true
 bones/7/position = Vector3(9.53089e-09, 0.17845953, 5.4296e-09)
-bones/7/rotation = Quaternion(-1.446887e-08, -0.013901908, 6.312728e-09, 0.9999034)
-bones/7/scale = Vector3(1, 1.0000006, 1.0000002)
+bones/7/rotation = Quaternion(4.3499806e-08, 0.010596672, -1.5803844e-08, 0.99994385)
+bones/7/scale = Vector3(0.9999997, 1.0000002, 0.9999998)
 bones/8/name = "DEF-shin.R"
 bones/8/parent = 7
 bones/8/rest = Transform3D(1, 4.9705704e-08, -0.0002321818, -4.8453832e-05, 0.9780267, -0.20847985, 0.00022706961, 0.20847984, 0.97802675, 9.530893e-09, 0.17845958, -6.2399685e-10)
 bones/8/enabled = true
 bones/8/position = Vector3(9.530893e-09, 0.17845958, -6.2399685e-10)
-bones/8/rotation = Quaternion(0.486264, -0.013864672, 0.007699769, 0.87366813)
-bones/8/scale = Vector3(0.9975194, 0.975333, 1.0285653)
+bones/8/rotation = Quaternion(0.3431981, 0.01043368, -0.0038078825, 0.9391974)
+bones/8/scale = Vector3(0.9984563, 0.993146, 1.008752)
 bones/9/name = "DEF-shin.R.001"
 bones/9/parent = 8
 bones/9/rest = Transform3D(1, 1.9024697e-12, 1.1732482e-10, -1.9024686e-12, 0.99999994, -1.1175871e-08, -1.1732482e-10, 1.117587e-08, 1, -1.1684165e-09, 0.22523317, 4.6820787e-09)
 bones/9/enabled = true
 bones/9/position = Vector3(-1.1684165e-09, 0.22523317, 4.6820787e-09)
-bones/9/rotation = Quaternion(1.8685528e-08, 0.021241883, -1.1089887e-09, 0.9997744)
+bones/9/rotation = Quaternion(-1.5446995e-08, 0.19633317, 7.260762e-08, 0.9805373)
 bones/9/scale = Vector3(1, 0.99999994, 1)
 bones/10/name = "DEF-foot.R"
 bones/10/parent = 9
 bones/10/rest = Transform3D(0.9999997, -0.00015045739, 0.0007228187, -0.0003532524, 0.76217955, 0.6473656, -0.00064831856, -0.64736557, 0.7621795, -1.1741577e-09, 0.22523327, -2.2009772e-10)
 bones/10/enabled = true
 bones/10/position = Vector3(-1.1741577e-09, 0.22523327, -2.2009772e-10)
-bones/10/rotation = Quaternion(-0.21420524, 0.021731593, -0.017243132, 0.9763947)
-bones/10/scale = Vector3(0.9886781, 1.0171454, 0.9947453)
+bones/10/rotation = Quaternion(-0.68418765, 0.19531493, -0.16575874, 0.6828348)
+bones/10/scale = Vector3(0.9980473, 0.9933389, 1.0088193)
 bones/11/name = "DEF-toe.R"
 bones/11/parent = 10
 bones/11/rest = Transform3D(-0.9999998, 0.00043950608, 0.00032291433, 4.0340817e-07, 0.5926865, -0.8054333, -0.00054537976, -0.80543303, -0.5926864, 6.2264007e-09, 0.20448555, 5.5370037e-09)
 bones/11/enabled = true
 bones/11/position = Vector3(6.2264007e-09, 0.20448555, 5.5370037e-09)
-bones/11/rotation = Quaternion(0.0001231231, 0.8923803, -0.45128417, 0.00024326878)
-bones/11/scale = Vector3(0.99995595, 1.000003, 1.0000428)
+bones/11/rotation = Quaternion(3.922173e-05, 0.8925109, -0.45102558, 0.0002856689)
+bones/11/scale = Vector3(0.99975806, 1.0000142, 1.00023)
 bones/12/name = "DEF-pelvis.L"
 bones/12/parent = -1
 bones/12/rest = Transform3D(-0.4235731, 0.53063077, -0.7341777, -0.2791619, 0.6945656, 0.6630592, 0.8617742, 0.48580843, -0.14606738, 9.313226e-09, 0.93727016, -0.051230166)
 bones/12/enabled = true
-bones/12/position = Vector3(0.0021636935, 0.8098647, -0.029203324)
-bones/12/rotation = Quaternion(-0.17248313, -0.77200425, -0.2418779, 0.5619201)
+bones/12/position = Vector3(-0.032628007, 0.7036456, -0.05760115)
+bones/12/rotation = Quaternion(-0.23311207, -0.32795992, -0.50459903, 0.76385933)
 bones/12/scale = Vector3(1.0000001, 1.0000001, 1)
 bones/13/name = "DEF-pelvis.R"
 bones/13/parent = -1
 bones/13/rest = Transform3D(-0.4235731, -0.53063077, 0.7341777, 0.2791619, 0.6945656, 0.6630592, -0.8617742, 0.48580843, -0.14606738, -9.313226e-09, 0.93727016, -0.051230166)
 bones/13/enabled = true
-bones/13/position = Vector3(0.002163673, 0.8098647, -0.02920332)
-bones/13/rotation = Quaternion(-0.15900862, 0.8310741, 0.27399173, 0.45712218)
+bones/13/position = Vector3(-0.032628015, 0.7036456, -0.057601135)
+bones/13/rotation = Quaternion(0.29517964, 0.8234199, 0.44791588, 0.18498646)
 bones/13/scale = Vector3(1.0000001, 1.0000001, 1)
 bones/14/name = "DEF-shoulder.L"
 bones/14/parent = -1
 bones/14/rest = Transform3D(0.23589827, 0.9704758, 0.050289296, -0.00028255585, -0.051681295, 0.9986636, 0.97177774, -0.23559725, -0.011917314, 0.029382702, 1.4962136, 0.06262758)
 bones/14/enabled = true
-bones/14/position = Vector3(0.0103175845, 1.3769166, -0.097248115)
-bones/14/rotation = Quaternion(-0.6644037, -0.46991348, -0.329921, 0.4784362)
+bones/14/position = Vector3(0.31329268, 1.1122934, 0.117841065)
+bones/14/rotation = Quaternion(-0.60144377, 0.10684879, -0.35629424, 0.7070383)
 bones/14/scale = Vector3(1, 1.0000001, 1)
 bones/15/name = "DEF-upper_arm.L"
 bones/15/parent = -1
 bones/15/rest = Transform3D(-0.68234795, 0.728823, 0.05673144, -0.7191347, -0.65528107, -0.2311974, -0.13132696, -0.19855464, 0.9712514, 0.1802789, 1.4729154, 0.03291984)
 bones/15/enabled = true
-bones/15/position = Vector3(0.15816748, 1.3489503, -0.13666037)
-bones/15/rotation = Quaternion(0.27888286, -0.43167904, 0.77378726, -0.3703119)
-bones/15/scale = Vector3(1.0242538, 0.95320195, 1.024254)
+bones/15/position = Vector3(0.36730927, 1.0996659, -0.02745635)
+bones/15/rotation = Quaternion(0.097962655, -0.5599217, 0.7634385, -0.30668014)
+bones/15/scale = Vector3(1.0212246, 0.9588656, 1.0212246)
 bones/16/name = "DEF-upper_arm.L.001"
 bones/16/parent = 15
 bones/16/rest = Transform3D(1, 1.2200329e-07, -6.705522e-08, -1.2200326e-07, 1.0000001, 1.0989606e-07, 6.705523e-08, -1.09896064e-07, 1, -5.6927092e-08, 0.089222364, 3.259629e-08)
 bones/16/enabled = true
 bones/16/position = Vector3(-5.6927092e-08, 0.089222364, 3.259629e-08)
-bones/16/rotation = Quaternion(3.2227933e-07, -0.048721284, -5.8603825e-07, 0.99881244)
+bones/16/rotation = Quaternion(4.2068113e-08, -0.06765498, -5.2140847e-09, 0.9977088)
 bones/16/scale = Vector3(1, 1.0000001, 1)
 bones/17/name = "DEF-forearm.L"
 bones/17/parent = 16
 bones/17/rest = Transform3D(1, -4.4252257e-08, -9.331419e-08, 1.4421065e-08, 0.9545279, -0.29812133, 1.02263556e-07, 0.29812133, 0.9545279, 8.440111e-08, 0.089222446, -1.1874363e-08)
 bones/17/enabled = true
 bones/17/position = Vector3(8.440111e-08, 0.089222446, -1.1874363e-08)
-bones/17/rotation = Quaternion(0.8263125, -0.047931213, 0.07099896, 0.55665916)
-bones/17/scale = Vector3(0.9949168, 0.9503206, 1.0589736)
+bones/17/rotation = Quaternion(0.637533, -0.067106016, 0.05642459, 0.765418)
+bones/17/scale = Vector3(0.99367183, 0.9530645, 1.0562007)
 bones/18/name = "DEF-forearm.L.001"
 bones/18/parent = 17
 bones/18/rest = Transform3D(1, -6.100163e-08, -2.3283063e-08, 6.100163e-08, 1, -2.5145711e-08, 2.3283066e-08, 2.5145711e-08, 0.99999994, 2.0721927e-08, 0.14384648, -1.1175871e-08)
 bones/18/enabled = true
 bones/18/position = Vector3(2.0721927e-08, 0.14384648, -1.1175871e-08)
-bones/18/rotation = Quaternion(2.1096949e-07, -0.10792741, 3.7205155e-07, 0.9941588)
+bones/18/rotation = Quaternion(5.065553e-08, -0.118128344, 1.4392604e-07, 0.99299836)
 bones/18/scale = Vector3(1, 1, 0.99999994)
 bones/19/name = "DEF-hand.L"
 bones/19/parent = 18
 bones/19/rest = Transform3D(0.9945181, 0.10456405, -2.6309922e-07, -0.10455805, 0.9944612, 0.010702833, 0.0011193933, -0.010644134, 0.99994266, 1.0617077e-07, 0.1438465, 0)
 bones/19/enabled = true
 bones/19/position = Vector3(1.0617077e-07, 0.1438465, 0)
-bones/19/rotation = Quaternion(-0.1861619, -0.10804867, -0.1441014, 0.96586955)
-bones/19/scale = Vector3(0.984669, 1.0268168, 0.9901528)
+bones/19/rotation = Quaternion(0.002808286, -0.117796734, -0.24154374, 0.9632096)
+bones/19/scale = Vector3(0.9952322, 1.0201789, 0.98557144)
 bones/20/name = "DEF-shoulder.R"
 bones/20/parent = -1
 bones/20/rest = Transform3D(0.23589827, -0.9704757, -0.050289303, 0.00028255585, -0.051681288, 0.9986637, -0.97177774, -0.23559722, -0.011917315, -0.029382696, 1.4962136, 0.06262758)
 bones/20/enabled = true
-bones/20/position = Vector3(-0.047986984, 1.3755766, -0.09002612)
-bones/20/rotation = Quaternion(-0.62936276, 0.5098756, 0.4198955, 0.40941077)
+bones/20/position = Vector3(0.28015447, 1.1174814, 0.1660841)
+bones/20/rotation = Quaternion(-0.056103162, 0.5733354, 0.63236046, 0.5179374)
 bones/20/scale = Vector3(1, 1, 1.0000001)
 bones/21/name = "DEF-upper_arm.R"
 bones/21/parent = -1
 bones/21/rest = Transform3D(-0.682348, -0.72882307, -0.056731157, 0.7191346, -0.6552811, -0.2311976, 0.13132729, -0.19855456, 0.9712514, -0.18027884, 1.4729155, 0.03291986)
 bones/21/enabled = true
-bones/21/position = Vector3(-0.1995628, 1.3407285, -0.09234949)
-bones/21/rotation = Quaternion(-0.22796823, -0.507375, 0.66894466, 0.4930661)
-bones/21/scale = Vector3(0.9853547, 1.029947, 0.9853548)
+bones/21/position = Vector3(0.16398847, 1.1314965, 0.268541)
+bones/21/rotation = Quaternion(0.7525234, 0.3415906, 0.52725995, 0.19753826)
+bones/21/scale = Vector3(1.0055869, 0.9889675, 1.0055869)
 bones/22/name = "DEF-upper_arm.R.001"
 bones/22/parent = 21
 bones/22/rest = Transform3D(1, 2.4959445e-07, -9.49949e-08, -2.4959445e-07, 1, 2.0489109e-08, 9.49949e-08, -2.0489084e-08, 1, 6.414484e-08, 0.08922241, 3.7252903e-09)
 bones/22/enabled = true
 bones/22/position = Vector3(6.414484e-08, 0.08922241, 3.7252903e-09)
-bones/22/rotation = Quaternion(-1.8347171e-07, 0.01493548, -6.281278e-07, 0.9998885)
+bones/22/rotation = Quaternion(1.5075587e-07, 0.022157852, -3.398779e-07, 0.99975455)
 bones/22/scale = Vector3(1, 1, 1)
 bones/23/name = "DEF-forearm.R"
 bones/23/parent = 22
 bones/23/rest = Transform3D(1, -1.8725133e-07, 6.2799165e-07, 3.6595432e-07, 0.95452815, -0.29812133, -5.4361203e-07, 0.2981214, 0.954528, 1.5672413e-07, 0.0892225, -2.3515895e-08)
 bones/23/enabled = true
 bones/23/position = Vector3(1.5672413e-07, 0.0892225, -2.3515895e-08)
-bones/23/rotation = Quaternion(0.018497614, 0.01493771, -0.00028794853, 0.99971735)
-bones/23/scale = Vector3(1.0055153, 0.98912144, 1.0054574)
+bones/23/rotation = Quaternion(0.29375172, 0.022361172, -0.0088713765, 0.9555791)
+bones/23/scale = Vector3(0.998104, 0.9968001, 1.0053532)
 bones/24/name = "DEF-forearm.R.001"
 bones/24/parent = 23
 bones/24/rest = Transform3D(1, -1.3131647e-07, 4.6100467e-07, 1.313165e-07, 1, -4.470345e-08, -4.6100467e-07, 4.4703516e-08, 1, 1.4784746e-08, 0.14384645, -3.7252903e-09)
 bones/24/enabled = true
 bones/24/position = Vector3(1.4784746e-08, 0.14384645, -3.7252903e-09)
-bones/24/rotation = Quaternion(-2.1901697e-07, -0.25152788, -3.447213e-07, 0.96785)
+bones/24/rotation = Quaternion(6.9033355e-08, 0.15727703, -2.1657304e-07, 0.9875545)
 bones/24/scale = Vector3(1, 1, 1)
 bones/25/name = "DEF-hand.R"
 bones/25/parent = 24
 bones/25/rest = Transform3D(0.99451816, -0.104563266, -6.560972e-07, 0.104557276, 0.99446124, 0.0107031735, -0.0011185063, -0.010644571, 0.99994266, 9.778887e-08, 0.14384648, -1.8626451e-09)
 bones/25/enabled = true
 bones/25/position = Vector3(9.778887e-08, 0.14384648, -1.8626451e-09)
-bones/25/rotation = Quaternion(-0.034214757, -0.25132245, 0.00819281, 0.9672638)
-bones/25/scale = Vector3(1.0092657, 0.98180115, 1.0091927)
+bones/25/rotation = Quaternion(-0.0267645, 0.15775232, 0.06438761, 0.9850138)
+bones/25/scale = Vector3(0.99654114, 1.0065453, 0.99700844)
 bones/26/name = "DEF-spine"
 bones/26/parent = -1
 bones/26/rest = Transform3D(1, 0, 0, 0, 0.96833885, -0.24963957, 0, 0.24963954, 0.96833897, 0, 0.93727016, -0.051230133)
 bones/26/enabled = true
-bones/26/position = Vector3(0.002163684, 0.8098647, -0.02920331)
-bones/26/rotation = Quaternion(-0.03199664, 0.061170585, 0.013391795, 0.99752444)
+bones/26/position = Vector3(-0.032627996, 0.7036456, -0.057601135)
+bones/26/rotation = Quaternion(0.3018017, 0.42845094, -0.17930329, 0.83258384)
 bones/26/scale = Vector3(1, 1, 1.0000001)
 bones/27/name = "DEF-spine.001"
 bones/27/parent = 26
@@ -3566,49 +3628,49 @@ bones/28/parent = 27
 bones/28/rest = Transform3D(1, 0, 0, 0, 0.98799866, 0.15446277, 0, -0.15446277, 0.9879986, 1.8626451e-09, 0.12681003, 1.1001248e-08)
 bones/28/enabled = true
 bones/28/position = Vector3(1.8626451e-09, 0.12681003, 1.1001248e-08)
-bones/28/rotation = Quaternion(-0.077464215, 1.4757526e-08, 9.595865e-09, 0.99699515)
+bones/28/rotation = Quaternion(-0.022728086, -0.0035807686, -0.010425863, 0.99968094)
 bones/28/scale = Vector3(1, 1, 0.99999994)
 bones/29/name = "DEF-spine.003"
 bones/29/parent = 28
 bones/29/rest = Transform3D(0.9999889, -0.0044506355, 0.0015535018, 0.0046522045, 0.98492956, -0.1728932, -0.0007606054, 0.17289849, 0.9849393, 0, 0.16045369, -4.656613e-10)
 bones/29/enabled = true
 bones/29/position = Vector3(0, 0.16045369, -4.656613e-10)
-bones/29/rotation = Quaternion(0.08677555, 0.0005807023, 0.0022843655, 0.9962251)
+bones/29/rotation = Quaternion(0.14119767, -0.008718439, -0.007600745, 0.9899139)
 bones/29/scale = Vector3(1, 0.99999994, 0.9999999)
 bones/30/name = "DEF-Bone"
 bones/30/parent = 29
 bones/30/rest = Transform3D(0.99781215, 0.046056125, -0.047430847, -0.053082097, 0.98576975, -0.15950042, 0.039409917, 0.16166918, 0.9860578, 1.1041266e-09, 0.13618375, -1.5310434e-08)
 bones/30/enabled = true
 bones/30/position = Vector3(1.1041266e-09, 0.13618375, -1.5310434e-08)
-bones/30/rotation = Quaternion(0.08059854, -0.021792797, -0.024879172, 0.99619776)
+bones/30/rotation = Quaternion(0.13497281, -0.02869568, -0.03500789, 0.9898149)
 bones/30/scale = Vector3(0.99999994, 1, 1)
 bones/31/name = "DEF-Bone.001"
 bones/31/parent = 30
 bones/31/rest = Transform3D(0.9980987, -0.049215086, 0.03710962, 0.041919455, 0.98337275, 0.17669377, -0.04518859, -0.17480215, 0.9835661, 0, 0.014458703, 1.868466e-08)
 bones/31/enabled = true
 bones/31/position = Vector3(0, 0.014458703, 1.868466e-08)
-bones/31/rotation = Quaternion(-0.08826123, 0.020664798, 0.022884171, 0.99562)
-bones/31/scale = Vector3(1.0000068, 0.99998695, 1.0000068)
+bones/31/rotation = Quaternion(-0.033651553, 0.013891263, 0.012574929, 0.999258)
+bones/31/scale = Vector3(0.999997, 1.0000058, 0.99999726)
 bones/32/name = "DEF-spine.004"
 bones/32/parent = 31
 bones/32/rest = Transform3D(1, -2.111278e-09, 4.845091e-07, 4.5758735e-08, 0.99593234, -0.09010365, -4.823481e-07, 0.09010365, 0.99593234, -1.7612839e-09, 0.0035232028, -1.302843e-08)
 bones/32/enabled = true
 bones/32/position = Vector3(-1.7612839e-09, 0.0035232028, -1.302843e-08)
-bones/32/rotation = Quaternion(0.045098603, 2.4131234e-07, -2.3696609e-07, 0.99898255)
-bones/32/scale = Vector3(0.99999654, 1.0000043, 0.99999654)
+bones/32/rotation = Quaternion(-0.064400494, 0.01516491, 0.018937197, 0.9976292)
+bones/32/scale = Vector3(1.0000048, 0.9999892, 1.0000043)
 bones/33/name = "DEF-spine.005"
 bones/33/parent = 32
 bones/33/rest = Transform3D(1, 5.837309e-08, -2.3483211e-07, -2.9186552e-08, 0.9924787, 0.12241724, 2.4021176e-07, -0.12241724, 0.9924787, 1.3961072e-09, 0.017005853, -4.554598e-08)
 bones/33/enabled = true
 bones/33/position = Vector3(1.3961072e-09, 0.017005853, -4.554598e-08)
-bones/33/rotation = Quaternion(-0.06132385, -1.2383661e-07, -2.116655e-08, 0.9981179)
-bones/33/scale = Vector3(0.99999475, 1.0000105, 0.9999947)
+bones/33/rotation = Quaternion(-0.0596672, -0.23059961, 0.014169039, 0.9711143)
+bones/33/scale = Vector3(0.9999986, 1.0000027, 0.9999986)
 bones/34/name = "DEF-spine.006"
 bones/34/parent = 33
 bones/34/rest = Transform3D(1, 2.6381906e-08, 1.4641098e-09, -2.6381905e-08, 0.993859, 0.11065374, 1.464138e-09, -0.11065376, 0.9938589, -7.3073814e-10, 0.070506796, 1.3799393e-09)
 bones/34/enabled = true
 bones/34/position = Vector3(-7.3073814e-10, 0.070506796, 1.3799393e-09)
-bones/34/rotation = Quaternion(-0.0554119, 1.0281121e-08, -2.544128e-08, 0.9984636)
+bones/34/rotation = Quaternion(-0.13843529, -0.184031, 0.33667943, 0.9130254)
 bones/34/scale = Vector3(1, 1, 0.9999998)
 
 [node name="Cube" type="MeshInstance3D" parent="Model/rig/Skeleton3D" unique_id=1535568451]
@@ -3642,13 +3704,21 @@ skin = SubResource("Skin_q5fu5")
 skeleton = NodePath("..")
 
 [node name="BoneAttachment3D" type="BoneAttachment3D" parent="Model/rig/Skeleton3D" unique_id=1879521348]
-transform = Transform3D(-0.8947067, -0.420823, -0.1476857, 0.14259022, 0.042175602, -0.98871726, 0.4230705, -0.9063869, 0.02064094, -0.41233474, 1.3371046, -0.5190109)
+transform = Transform3D(-0.17403397, 0.76857835, 0.62631583, 0.2245817, -0.57972693, 0.7799951, 0.9584931, 0.26290697, -0.07046735, 0.44274765, 0.87000585, 0.49026892)
 bone_name = "DEF-hand.R"
 bone_idx = 25
 
 [node name="CSGBox3D" type="CSGBox3D" parent="Model/rig/Skeleton3D/BoneAttachment3D" unique_id=1623383842]
 transform = Transform3D(1.000001, 3.427267e-07, 1.206994e-06, 2.2351742e-08, 1.0000011, 0, 1.4901161e-08, 5.9604645e-08, 1.0000005, 0.018751621, 0.11983907, 0.31503567)
 size = Vector3(0.057739258, 0.032592773, 1.0915222)
+
+[node name="HitBox" parent="Model/rig/Skeleton3D/BoneAttachment3D" unique_id=1102678343 instance=ExtResource("3_roufy")]
+transform = Transform3D(-1.0024519, 0.0027851015, -0.024442673, -0.024793044, -0.046550006, 0.9869564, 0.02566199, 1.0063726, 0.067444086, -0.0014522076, 0.15132248, 0.40888375)
+monitoring = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Model/rig/Skeleton3D/BoneAttachment3D/HitBox" unique_id=665237638]
+transform = Transform3D(1.0000033, 3.5762787e-07, 2.9802322e-08, -1.4901161e-07, 1.0000021, 0, 2.9802322e-08, -7.4505806e-07, 1.0000002, 2.9802322e-08, 6.16312e-05, -2.9802322e-07)
+shape = SubResource("CapsuleShape3D_wucfe")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Model" unique_id=1995396788]
 libraries/ = SubResource("AnimationLibrary_exnlf")
@@ -3706,3 +3776,9 @@ sword_swing_1 = NodePath("../SwordSwing1")
 [node name="StateTimer" type="Timer" parent="." unique_id=1290565647]
 process_callback = 0
 one_shot = true
+
+[node name="HurtBox" parent="." unique_id=142214811 instance=ExtResource("11_wucfe")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HurtBox" unique_id=2057021816]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.019439697, 0.81742096, 0.15527344)
+shape = SubResource("BoxShape3D_70prv")

@@ -113,6 +113,11 @@ main_weapon_attack={
 ]
 }
 
+[layer_names]
+
+3d_physics/layer_3="HurtBoxes"
+3d_physics/layer_4="HitBoxes"
+
 [physics]
 
 3d/physics_engine="Jolt Physics"
