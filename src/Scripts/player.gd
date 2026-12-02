@@ -18,6 +18,7 @@ var locked_on_enemy : TestEnemy = null
 @export var state_timer : Timer
 
 func _ready() -> void:
+	super()
 	camera.current = is_multiplayer_authority()
 	animation_player.speed_scale = 1.0
 	state_machine.init(self)

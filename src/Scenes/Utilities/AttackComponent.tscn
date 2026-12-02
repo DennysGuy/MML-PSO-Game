@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://byfj43jyjj854"]
+
+[ext_resource type="Script" uid="uid://b53qer7iyhjki" path="res://src/Scripts/Utilities/attack_component.gd" id="1_a1rrw"]
+
+[node name="AttackComponent" type="Node" unique_id=1600313668]
+script = ExtResource("1_a1rrw")

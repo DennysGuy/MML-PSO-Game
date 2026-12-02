@@ -20,12 +20,18 @@ class_name Entity extends CharacterBody3D
 @export_group("Utilities")
 @export var hurt_box : HurtBox
 @export var hit_box : HitBox
+@export var health_component : HealthComponent
+@export var attack_component : AttackComponent
 
 var can_hurt : bool = true
 
 @export_group("Entity Animation")
 @export var animation_player : AnimationPlayer
 var current_animation : String  = &""
+
+func _ready() -> void:
+	if health_component:
+		health_component.damage_applied.connect(change_wellness_state)
 
 func play_animation(animation_name : String) -> void:
 	if current_animation == animation_name:
@@ -44,14 +50,9 @@ func sync_animation(animation_name: StringName):
 func sync_pos(pos:Vector3) -> void:
 	global_position = pos
 
-func damage(value : int) -> void:
-	
-	if !can_hurt:
-		return
-	
-	health -= value
-	
-	if health <= 0:
+func change_wellness_state(current_health : int) -> void:
+	print("CURRENT HEALTH: %s" % current_health)
+	if current_health <= 0:
 		state_machine.change_state(dead_state)
 	else:
 		state_machine.change_state(hurt_state)

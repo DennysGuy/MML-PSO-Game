@@ -4,6 +4,7 @@ class_name PlayerSwordSwing1 extends State
 @export var sword_swing_2 : State
 var dash_direction : Vector3
 func enter() -> void:
+	parent.attack_component.start_attack()
 	buffer_timer = buffer_time
 	parent.play_animation(&"Swing1")
 	parent.state_timer.wait_time = parent.animation_player.current_animation_length
@@ -11,6 +12,7 @@ func enter() -> void:
 	parent.rotate_player_to_locked_on_target()
 	dash_direction = parent.model.transform.basis.z
 func exit() -> void:
+	parent.attack_component.finish_attack()
 	relevant_button_pressed = false
 
 func process_input(_event: InputEvent) -> State:
