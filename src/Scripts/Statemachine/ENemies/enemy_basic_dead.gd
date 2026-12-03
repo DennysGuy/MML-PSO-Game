@@ -3,6 +3,8 @@ class_name BasicEnemyDead extends State
 
 func enter() -> void:
 	parent.play_animation(&"death werewolf_002")
+	parent.timer.wait_time = 2.0
+	parent.timer.start()
 
 func exit() -> void:
 	pass
@@ -14,4 +16,7 @@ func process_frame(_delta: float) -> State:
 	return null
 
 func process_physics(_delta: float) -> State:
+	if parent.timer.time_left <= 0:
+		parent.queue_free()
+
 	return null

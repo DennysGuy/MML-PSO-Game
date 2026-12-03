@@ -1,12 +1,15 @@
 class_name TestEnemy extends Entity
 
 @onready var timer: Timer = $Timer
+@onready var player_detector: RayCast3D = $PlayerDetector
+var home_position : Vector3 = Vector3.ZERO
 var player : Player
 
 const MIN_DISTANCE_TO_PLAYER : int = 1.0
 
 func _ready() -> void:
 	super()
+	home_position = global_position
 	state_machine.init(self)
 
 func _process(delta: float) -> void:
@@ -29,5 +32,13 @@ func _unhandled_input(event: InputEvent) -> void:
 func check_if_player_in_range() -> bool:
 	if self.global_position.distance_to(player.global_position) <= MIN_DISTANCE_TO_PLAYER:
 		return true
+	
+	return false
+
+func check_if_player_detected() -> bool:
+	if player_detector.is_colliding():
+		var body :=  player_detector.get_collider()
+		if body is Player:
+			return true
 	
 	return false
