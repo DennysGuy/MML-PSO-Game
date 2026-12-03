@@ -5,7 +5,7 @@ class_name TestEnemy extends Entity
 var home_position : Vector3 = Vector3.ZERO
 var player : Player
 
-const MIN_DISTANCE_TO_PLAYER : int = 1.0
+const MIN_DISTANCE_TO_PLAYER : int = 1.5
 
 func _ready() -> void:
 	super()

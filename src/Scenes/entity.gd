@@ -7,6 +7,7 @@ class_name Entity extends CharacterBody3D
 @export_group("States")
 @export var hurt_state : State
 @export var dead_state : State
+@export var chase_state : State
 
 @export_group("Entity Stats")
 @export var health : int = 100
@@ -24,6 +25,7 @@ class_name Entity extends CharacterBody3D
 @export var attack_component : AttackComponent
 
 var can_hurt : bool = true
+var aggrod : bool = false
 
 @export_group("Entity Animation")
 @export var animation_player : AnimationPlayer
@@ -50,9 +52,11 @@ func sync_animation(animation_name: StringName):
 func sync_pos(pos:Vector3) -> void:
 	global_position = pos
 
+@rpc("authority", "call_remote", "reliable")
 func change_wellness_state(current_health : int) -> void:
 	print("CURRENT HEALTH: %s" % current_health)
 	if current_health <= 0:
 		state_machine.change_state(dead_state)
 	else:
-		state_machine.change_state(hurt_state)
+		if hurt_state and !aggrod:
+			state_machine.change_state(hurt_state)

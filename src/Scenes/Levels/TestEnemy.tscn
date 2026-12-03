@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://byfj43jyjj854" path="res://src/Scenes/Utilities/AttackComponent.tscn" id="10_arkax"]
 [ext_resource type="PackedScene" uid="uid://c6avdccs8iyd3" path="res://src/Scenes/Utilities/HitBox.tscn" id="10_pse54"]
 [ext_resource type="Script" uid="uid://dg7s8071v3hyt" path="res://src/Scenes/Levels/roar.gd" id="10_ysnrg"]
+[ext_resource type="Script" uid="uid://bs35xfkw2od0k" path="res://src/Scripts/Statemachine/ENemies/basic_enemy_attack_recovery.gd" id="11_5ug7v"]
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_ysnrg"]
 properties/0/path = NodePath(".:rotation")
@@ -7599,12 +7600,13 @@ size = Vector3(1, 1.4753418, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_fc24v"]
 
-[node name="TestEnemy" type="CharacterBody3D" unique_id=753753743 node_paths=PackedStringArray("state_machine", "model", "hurt_state", "dead_state", "hurt_box", "hit_box", "health_component", "attack_component", "animation_player") groups=["Enemies"]]
+[node name="TestEnemy" type="CharacterBody3D" unique_id=753753743 node_paths=PackedStringArray("state_machine", "model", "hurt_state", "dead_state", "chase_state", "hurt_box", "hit_box", "health_component", "attack_component", "animation_player") groups=["Enemies"]]
 script = ExtResource("1_2bq8m")
 state_machine = NodePath("Statemachine")
 model = NodePath("RAVENHIDE")
 hurt_state = NodePath("Statemachine/Hurt")
 dead_state = NodePath("Statemachine/Dead")
+chase_state = NodePath("Statemachine/Chase")
 move_speed = 100.0
 hurt_box = NodePath("HurtBox")
 hit_box = NodePath("HitBox")
@@ -8220,9 +8222,10 @@ roar_state = NodePath("../Roar")
 [node name="Patrol" type="Node" parent="Statemachine" unique_id=300316216]
 script = ExtResource("5_sncj6")
 
-[node name="Attack" type="Node" parent="Statemachine" unique_id=130992141 node_paths=PackedStringArray("chase_state")]
+[node name="Attack" type="Node" parent="Statemachine" unique_id=130992141 node_paths=PackedStringArray("chase_state", "attack_recovery_state")]
 script = ExtResource("6_8qq0w")
 chase_state = NodePath("../Chase")
+attack_recovery_state = NodePath("../AttackRecovery")
 
 [node name="Chase" type="Node" parent="Statemachine" unique_id=1132133812 node_paths=PackedStringArray("attack_state")]
 script = ExtResource("9_arkax")
@@ -8240,6 +8243,10 @@ script = ExtResource("7_a838c")
 script = ExtResource("10_ysnrg")
 attack_state = NodePath("../Attack")
 chase_state = NodePath("../Chase")
+
+[node name="AttackRecovery" type="Node" parent="Statemachine" unique_id=1916054062 node_paths=PackedStringArray("attack_state")]
+script = ExtResource("11_5ug7v")
+attack_state = NodePath("../Attack")
 
 [node name="HealthComponent" parent="." unique_id=673540492 instance=ExtResource("9_mt20f")]
 
@@ -8266,7 +8273,7 @@ process_callback = 0
 one_shot = true
 
 [node name="PlayerDetector" type="RayCast3D" parent="." unique_id=1889384174]
-transform = Transform3D(30, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+transform = Transform3D(30, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0236995, 0)
 target_position = Vector3(0, 0, 8)
 hit_from_inside = true
 debug_shape_thickness = 5
