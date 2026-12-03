@@ -1,7 +1,7 @@
 class_name EnemyBasicHurt extends State
 
 @export var idle_state : State
-
+@export var chase_state : State
 func enter() -> void:
 	parent.play_animation(&"hit reaction werewolf_001")
 	parent.can_hurt = false
@@ -18,5 +18,5 @@ func process_frame(_delta: float) -> State:
 
 func process_physics(_delta: float) -> State:
 	if parent.timer.time_left <=0:
-		return idle_state
+		return chase_state
 	return null

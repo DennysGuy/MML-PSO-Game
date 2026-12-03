@@ -1,11 +1,12 @@
 class_name BasicEnemyAttack extends State
 
-
+@export var chase_state : State
 
 func enter() -> void:
-	parent.animation_player.play(animation_name)
-
-
+	parent.play_animation(&"front attack werewolf_001")
+	parent.timer.wait_time = 0.75
+	parent.timer.start()
+	
 func exit() -> void:
 	pass
 
@@ -17,6 +18,8 @@ func process_frame(_delta: float) -> State:
 
 func process_physics(_delta: float) -> State:
 	
-
+	if parent.timer.time_left <= 0:
+		if !parent.check_if_player_in_range():
+			return chase_state
 	
 	return null

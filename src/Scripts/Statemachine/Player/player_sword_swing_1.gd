@@ -24,8 +24,9 @@ func process_frame(_delta: float) -> State:
 func process_physics(_delta: float) -> State:
 	buffer_time -= _delta
 	
-	parent.velocity.x = dash_direction.x * parent.swing_friction
-	parent.velocity.z = dash_direction.z * parent.swing_friction
+	if Input.is_action_pressed("move_forward"):
+		parent.velocity.x = dash_direction.x * parent.swing_friction
+		parent.velocity.z = dash_direction.z * parent.swing_friction
 	
 	if Input.is_action_just_pressed("main_weapon_attack") and buffer_time > 0:
 		relevant_button_pressed = true
