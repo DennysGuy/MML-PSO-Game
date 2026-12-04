@@ -7,6 +7,8 @@ var player : Player
 
 const MIN_DISTANCE_TO_PLAYER : int = 1.5
 
+@onready var collision_shape_3d: CollisionShape3D = $CollisionShape3D
+
 func _ready() -> void:
 	super()
 	home_position = global_position

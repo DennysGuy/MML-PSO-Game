@@ -7,9 +7,10 @@ func enter() -> void:
 	parent.play_animation(&"front attack werewolf_001")
 	parent.timer.wait_time = 0.75
 	parent.timer.start()
+	parent.attack_component.start_attack()
 	
 func exit() -> void:
-	pass
+	parent.attack_component.finish_attack()
 
 func process_input(_event: InputEvent) -> State:
 	return null

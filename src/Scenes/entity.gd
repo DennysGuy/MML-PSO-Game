@@ -58,5 +58,5 @@ func change_wellness_state(current_health : int) -> void:
 	if current_health <= 0:
 		state_machine.change_state(dead_state)
 	else:
-		if hurt_state and !aggrod:
+		if hurt_state:
 			state_machine.change_state(hurt_state)

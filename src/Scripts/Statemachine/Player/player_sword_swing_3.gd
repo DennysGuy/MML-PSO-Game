@@ -6,7 +6,7 @@ var dash_direction : Vector3
 func enter() -> void:
 	parent.attack_component.start_attack()
 	buffer_timer = buffer_time
-	parent.play_animation(&"Swing3")
+	parent.play_animation(&"swing3")
 	parent.state_timer.wait_time = parent.animation_player.current_animation_length
 	parent.state_timer.start()
 	parent.rotate_player_to_locked_on_target()
