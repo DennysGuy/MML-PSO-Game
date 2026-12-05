@@ -17,6 +17,9 @@ var locked_on_enemy : TestEnemy = null
 @export_group("Utilities")
 @export var state_timer : Timer
 
+var dash_buffer_time : float = 10.0
+var dash_buffer_timer : float = 0.0
+var dash_button_pressed : bool = false
 func _ready() -> void:
 	super()
 	camera.current = is_multiplayer_authority()
@@ -48,6 +51,9 @@ func _physics_process(delta: float) -> void:
 		return
 		
 	state_machine.process_physics(delta)
+	
+	if dash_buffer_timer > 0:
+		dash_buffer_timer -= 15 * delta
 	
 	if Input.is_action_just_pressed("lock_on"):
 		if !locked_on_enemy:
@@ -189,3 +195,24 @@ func enable_hit_box() -> void:
 
 func disable_hit_box() -> void:
 	hit_box.monitoring = false
+
+func set_last_move_direction() -> void:
+	var raw_input := Input.get_vector(
+		"move_left",
+		"move_right",
+		"move_forward",
+		"move_backwards"
+	)
+
+	var forward = camera.global_basis.z
+	var right = camera.global_basis.x
+
+	var move_direction = forward * raw_input.y + right * raw_input.x
+	move_direction.y = 0.0
+	move_direction = move_direction.normalized()
+
+	if raw_input != Vector2.ZERO:
+		last_movement_direction = move_direction
+
+func set_dash_buffer_time() -> void:
+	dash_buffer_timer = dash_buffer_time

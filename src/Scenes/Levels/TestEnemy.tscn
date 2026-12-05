@@ -7607,6 +7607,7 @@ model = NodePath("RAVENHIDE")
 hurt_state = NodePath("Statemachine/Hurt")
 dead_state = NodePath("Statemachine/Dead")
 chase_state = NodePath("Statemachine/Chase")
+health = 60
 move_speed = 100.0
 hurt_box = NodePath("HurtBox")
 hit_box = NodePath("HitBox")
@@ -8231,10 +8232,11 @@ attack_recovery_state = NodePath("../AttackRecovery")
 script = ExtResource("9_arkax")
 attack_state = NodePath("../Attack")
 
-[node name="Hurt" type="Node" parent="Statemachine" unique_id=1849001804 node_paths=PackedStringArray("idle_state", "chase_state")]
+[node name="Hurt" type="Node" parent="Statemachine" unique_id=1849001804 node_paths=PackedStringArray("idle_state", "chase_state", "attack_recovery_state")]
 script = ExtResource("6_mhr1u")
 idle_state = NodePath("../Idle")
 chase_state = NodePath("../Chase")
+attack_recovery_state = NodePath("../AttackRecovery")
 
 [node name="Dead" type="Node" parent="Statemachine" unique_id=1239852502]
 script = ExtResource("7_a838c")
@@ -8249,6 +8251,7 @@ script = ExtResource("11_5ug7v")
 attack_state = NodePath("../Attack")
 
 [node name="HealthComponent" parent="." unique_id=673540492 instance=ExtResource("9_mt20f")]
+max_health = 60
 
 [node name="AttackComponent" parent="." unique_id=1600313668 node_paths=PackedStringArray("hit_box") instance=ExtResource("10_arkax")]
 hit_box = NodePath("../HitBox")
@@ -8265,10 +8268,12 @@ shape = SubResource("BoxShape3D_pse54")
 
 [node name="HitBox" parent="." unique_id=1102678343 node_paths=PackedStringArray("parent") instance=ExtResource("10_pse54")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7356024, 1.2461398)
+monitoring = false
 parent = NodePath("..")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="HitBox" unique_id=1390307242]
 shape = SubResource("BoxShape3D_fc24v")
+disabled = true
 
 [node name="Timer" type="Timer" parent="." unique_id=1147867482]
 process_callback = 0
