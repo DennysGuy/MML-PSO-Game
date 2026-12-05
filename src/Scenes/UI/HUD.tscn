@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://dufcquqshupon"]
+
+[ext_resource type="Script" uid="uid://cn2c6pny5tmpp" path="res://src/Scripts/UI/hud.gd" id="1_6dg8j"]
+[ext_resource type="PackedScene" uid="uid://5b0qhitkfupe" path="res://src/Scenes/UI/EnemyHPTracker.tscn" id="2_meia2"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_meia2"]
+bg_color = Color(1, 0.30616617, 0.48662692, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+shadow_color = Color(0, 0, 0, 1)
+
+[node name="HUD" type="CanvasLayer" unique_id=1538628718]
+script = ExtResource("1_6dg8j")
+
+[node name="HealthBar" type="ProgressBar" parent="." unique_id=636511258]
+offset_left = 18.0
+offset_top = 38.0
+offset_right = 733.0
+offset_bottom = 65.0
+theme_override_styles/fill = SubResource("StyleBoxFlat_meia2")
+value = 50.0
+show_percentage = false
+
+[node name="Label" type="Label" parent="." unique_id=1328195428]
+offset_left = 19.0
+offset_top = 14.0
+offset_right = 71.0
+offset_bottom = 37.0
+text = "Health"
+
+[node name="EnemyHPTracker" parent="." unique_id=1133401048 instance=ExtResource("2_meia2")]
+visible = false
+anchors_preset = 4
+anchor_left = 0.0
+anchor_right = 0.0
+offset_left = 14.0
+offset_right = 169.0
+grow_horizontal = 1

@@ -4637,7 +4637,8 @@ script = ExtResource("13_304qd")
 process_callback = 0
 one_shot = true
 
-[node name="HealthComponent" parent="." unique_id=673540492 instance=ExtResource("12_77lvp")]
+[node name="HealthComponent" parent="." unique_id=673540492 node_paths=PackedStringArray("parent") instance=ExtResource("12_77lvp")]
+parent = NodePath("..")
 
 [node name="AttackComponent" parent="." unique_id=1600313668 node_paths=PackedStringArray("hit_box") instance=ExtResource("12_70prv")]
 hit_box = NodePath("../Model/rig/Skeleton3D/BoneAttachment3D/HitBox")

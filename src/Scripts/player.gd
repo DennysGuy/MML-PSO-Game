@@ -22,9 +22,12 @@ var dash_buffer_timer : float = 0.0
 var dash_button_pressed : bool = false
 func _ready() -> void:
 	super()
+	GameManager.enemy_hurt.connect(check_if_is_locked_on_enemy)
+	GameManager.enemy_died.connect(enemy_died)
 	camera.current = is_multiplayer_authority()
 	animation_player.speed_scale = 1.0
 	state_machine.init(self)
+	
 
 func _enter_tree() -> void:
 	set_multiplayer_authority(int(name))
@@ -137,6 +140,7 @@ func choose_lock_on_target() -> void:
 				closest_target = next_target
 				
 	locked_on_enemy = closest_target
+	GameManager.enemy_locked_on.emit(locked_on_enemy.enemy_name, locked_on_enemy.health_component.current_health, locked_on_enemy.health_component.max_health)
 
 func switch_lock_on_target(direction : int) -> void:
 	if !is_instance_valid(locked_on_enemy):
@@ -178,7 +182,7 @@ func switch_lock_on_target(direction : int) -> void:
 	if best_enemy:
 		locked_on_enemy = best_enemy
 		print("Switched target to: ", locked_on_enemy)
-
+		GameManager.enemy_locked_on.emit(locked_on_enemy.enemy_name, locked_on_enemy.health_component.current_health, locked_on_enemy.health_component.max_health)
 
 func rotate_player_to_locked_on_target() -> void:
 	if !locked_on_enemy:
@@ -216,3 +220,11 @@ func set_last_move_direction() -> void:
 
 func set_dash_buffer_time() -> void:
 	dash_buffer_timer = dash_buffer_time
+
+func check_if_is_locked_on_enemy(enemy : TestEnemy) -> void:
+	if locked_on_enemy and enemy == locked_on_enemy:
+		GameManager.enemy_locked_on.emit(locked_on_enemy.enemy_name, locked_on_enemy.health_component.current_health, locked_on_enemy.health_component.max_health)
+
+func enemy_died(enemy : TestEnemy) -> void:
+	if locked_on_enemy and locked_on_enemy == enemy:
+		GameManager.lock_on_released.emit()

@@ -34,7 +34,7 @@ func process_frame(_delta: float) -> State:
 
 func process_physics(_delta: float) -> State:
 	buffer_time -= 30 * _delta
-	print(buffer_time)
+
 
 	parent.set_last_move_direction()
 

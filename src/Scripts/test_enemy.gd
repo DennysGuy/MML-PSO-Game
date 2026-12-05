@@ -9,6 +9,11 @@ const MIN_DISTANCE_TO_PLAYER : int = 1.5
 
 @onready var collision_shape_3d: CollisionShape3D = $CollisionShape3D
 
+@export var enemy_name : String
+@export var max_radius : int
+
+@onready var chase_speed : float = move_speed * 2
+
 func _ready() -> void:
 	super()
 	home_position = global_position

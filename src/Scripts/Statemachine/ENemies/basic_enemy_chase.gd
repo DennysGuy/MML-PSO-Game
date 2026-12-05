@@ -1,6 +1,7 @@
 class_name BasicEnemyChase extends State
 
 @export var attack_state : State
+@export var return_home_state : State
 
 func enter() -> void:
 	parent.play_animation(&"walk werewolf")
@@ -21,8 +22,8 @@ func process_physics(_delta: float) -> State:
 	parent.rotation.y = target_angle
 	
 	var move_direction : Vector3 = parent.global_basis.z
-	parent.velocity.x = move_direction.x * parent.move_speed * _delta
-	parent.velocity.z = move_direction.z * parent.move_speed * _delta
+	parent.velocity.x = move_direction.x * parent.chase_speed * _delta
+	parent.velocity.z = move_direction.z * parent.chase_speed * _delta
 	
 	parent.move_and_slide()
 	

@@ -5,6 +5,7 @@ func enter() -> void:
 	parent.play_animation(&"death werewolf_002")
 	parent.timer.wait_time = 2.0
 	parent.timer.start()
+	parent.can_hurt = false
 	parent.collision_shape_3d.disabled = true
 
 func exit() -> void:
