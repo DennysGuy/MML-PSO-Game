@@ -4,7 +4,7 @@ class_name BasicEnemyChase extends State
 @export var return_home_state : State
 
 func enter() -> void:
-	parent.play_animation(&"walk werewolf")
+	parent.play_animation(&"RUN werewolf_001")
 
 func exit() -> void:
 	pass

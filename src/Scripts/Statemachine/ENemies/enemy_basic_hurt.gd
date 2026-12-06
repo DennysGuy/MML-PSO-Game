@@ -5,11 +5,12 @@ class_name EnemyBasicHurt extends State
 @export var attack_recovery_state : State
 func enter() -> void:
 	parent.play_animation(&"hit reaction werewolf_001")
-	parent.can_hurt = false
-	parent.timer.wait_time = 1.0
+	#parent.can_hurt = false
+	parent.timer.wait_time = 0.75
 	parent.timer.start()
 func exit() -> void:
-	parent.can_hurt = true
+	#parent.can_hurt = true
+	pass
 
 func process_input(_event: InputEvent) -> State:
 	return null

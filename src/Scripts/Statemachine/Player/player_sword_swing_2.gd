@@ -6,7 +6,7 @@ class_name PlayerSwordSwing2 extends State
 
 var dash_direction : Vector3
 func enter() -> void:
-	parent.animation_player.speed_scale = 1.3
+	parent.animation_player.speed_scale = 1.5
 	parent.set_dash_buffer_time()
 	parent.attack_component.start_attack()
 	buffer_timer = buffer_time
