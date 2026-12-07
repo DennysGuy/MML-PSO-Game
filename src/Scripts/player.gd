@@ -140,7 +140,8 @@ func choose_lock_on_target() -> void:
 				closest_target = next_target
 				
 	locked_on_enemy = closest_target
-	GameManager.enemy_locked_on.emit(locked_on_enemy.enemy_name, locked_on_enemy.health_component.current_health, locked_on_enemy.health_component.max_health)
+	if locked_on_enemy and is_instance_valid(locked_on_enemy):
+		GameManager.enemy_locked_on.emit(locked_on_enemy.enemy_name, locked_on_enemy.health_component.current_health, locked_on_enemy.health_component.max_health)
 
 func switch_lock_on_target(direction : int) -> void:
 	if !is_instance_valid(locked_on_enemy):
