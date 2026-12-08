@@ -22,6 +22,7 @@ func process_physics(_delta: float) -> State:
 		return dash_state
 	
 	if Input.is_action_just_pressed("main_weapon_attack"):
+		#check the weapon type we have equipped and return the expected state
 		return sword_swing_1
 	
 	var raw_input := Input.get_vector("move_left","move_right","move_forward","move_backwards")
