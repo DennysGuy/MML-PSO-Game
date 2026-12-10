@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://cnmbyn1udimix"]
+
+[ext_resource type="Script" uid="uid://dber46gpxi0uj" path="res://src/Scripts/Weapons/basic_pistol.gd" id="1_ly46e"]
+[ext_resource type="PackedScene" uid="uid://dqw4xcnd5e5e7" path="res://Assets/Graphics/Malorian/Malorian.fbx" id="2_63qj2"]
+[ext_resource type="Texture2D" uid="uid://balv2rkq70j6t" path="res://Assets/Graphics/Malorian/Textures/Malorian_Base.png" id="3_63gfk"]
+[ext_resource type="Texture2D" uid="uid://c7xatrn3t7ou" path="res://Assets/Graphics/Malorian/Textures/Malorian_Ammo.png" id="4_b7qbu"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iy2sl"]
+albedo_texture = ExtResource("3_63gfk")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wobyn"]
+albedo_texture = ExtResource("4_b7qbu")
+
+[node name="BasicPistol" type="Node3D" unique_id=1373246627]
+script = ExtResource("1_ly46e")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1850251365]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.00037628412, 0.09206256, 0.053548217)
+visible = false
+size = Vector3(0.08251953, 0.07824707, 0.27697754)
+
+[node name="Malorian" parent="." unique_id=1461777331 instance=ExtResource("2_63qj2")]
+transform = Transform3D(-0.2, 1.7484556e-08, 7.642742e-16, 0, -8.742278e-09, 0.2, 1.7484556e-08, 0.2, 8.742278e-09, -0.0032026172, 0.16837007, 0.05337605)
+
+[node name="Malorian" parent="Malorian" index="0" unique_id=6323023]
+surface_material_override/0 = SubResource("StandardMaterial3D_iy2sl")
+
+[node name="Malorian_001" parent="Malorian" index="1" unique_id=448965007]
+surface_material_override/0 = SubResource("StandardMaterial3D_wobyn")
+
+[node name="BulletSpawnPosition" type="Marker3D" parent="." unique_id=1938157027]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4973873, 0.10785228)
+
+[editable path="Malorian"]

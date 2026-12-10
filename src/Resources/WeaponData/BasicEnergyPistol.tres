@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://ua08fks2qpot"]
+
+[ext_resource type="Script" uid="uid://o0ca7r0y5wb0" path="res://src/Resources/weapon_data.gd" id="1_sxhuq"]
+[ext_resource type="PackedScene" uid="uid://cnmbyn1udimix" path="res://src/Scenes/Weapons/BasicPistol.tscn" id="2_t5bxu"]
+
+[resource]
+script = ExtResource("1_sxhuq")
+weapon_name = "Basic Pistol"
+weapon_description = "A Basic Energy Pistol For Testing"
+weapon_type = 1
+weapon_scene = ExtResource("2_t5bxu")
+attack_damage = 6
+attack_range = 15.0
+energy_consumption = 15.0
+metadata/_custom_type_script = "uid://o0ca7r0y5wb0"

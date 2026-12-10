@@ -11,6 +11,14 @@ corner_radius_bottom_right = 5
 corner_radius_bottom_left = 5
 shadow_color = Color(0, 0, 0, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_khatg"]
+bg_color = Color(0.6191506, 0.63012177, 7.70092e-07, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+shadow_color = Color(0, 0, 0, 1)
+
 [node name="HUD" type="CanvasLayer" unique_id=1538628718]
 script = ExtResource("1_6dg8j")
 
@@ -23,12 +31,28 @@ theme_override_styles/fill = SubResource("StyleBoxFlat_meia2")
 value = 50.0
 show_percentage = false
 
+[node name="EnergyBar" type="ProgressBar" parent="." unique_id=1371447188]
+offset_left = 18.0
+offset_top = 93.0
+offset_right = 377.0
+offset_bottom = 111.0
+theme_override_styles/fill = SubResource("StyleBoxFlat_khatg")
+value = 50.0
+show_percentage = false
+
 [node name="Label" type="Label" parent="." unique_id=1328195428]
 offset_left = 19.0
 offset_top = 14.0
 offset_right = 71.0
 offset_bottom = 37.0
 text = "Health"
+
+[node name="Label2" type="Label" parent="." unique_id=1801646424]
+offset_left = 19.0
+offset_top = 69.0
+offset_right = 71.0
+offset_bottom = 92.0
+text = "Energy"
 
 [node name="EnemyHPTracker" parent="." unique_id=1133401048 instance=ExtResource("2_meia2")]
 visible = false

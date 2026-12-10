@@ -20,8 +20,16 @@ var locked_on_enemy : TestEnemy = null
 var dash_buffer_time : float = 10.0
 var dash_buffer_timer : float = 0.0
 var dash_button_pressed : bool = false
+
+@export var right_hand_connection_point: Node3D
+
+var equipped_weapon : WeaponInstance = preload("uid://b0bch76vur7p1")
+var sub_weapon : WeaponInstance = preload("uid://n22cx2k4xxgq")
+
 func _ready() -> void:
 	super()
+	if equipped_weapon:
+		equip_weapon(equipped_weapon)
 	GameManager.enemy_hurt.connect(check_if_is_locked_on_enemy)
 	GameManager.enemy_died.connect(enemy_died)
 	camera.current = is_multiplayer_authority()
@@ -63,6 +71,7 @@ func _physics_process(delta: float) -> void:
 			choose_lock_on_target()
 		else:
 			locked_on_enemy = null
+			GameManager.lock_on_released.emit()
 			print("This is Enemy Locked on %s" % locked_on_enemy)
 
 	if locked_on_enemy:
@@ -76,7 +85,9 @@ func _physics_process(delta: float) -> void:
 		elif Input.is_action_just_pressed("lock_on_right"):
 			switch_lock_on_target(1)
 		
-
+	if Input.is_action_just_pressed("swap_weapons"):
+		swap_weapons()
+	
 	camera_pivot.rotation.x += camera_input_direction.y * delta
 	camera_pivot.rotation.x = clamp(camera_pivot.rotation.x, -PI/6.0, PI/3.0)
 	camera_pivot.rotation.y -= camera_input_direction.x * delta
@@ -219,6 +230,12 @@ func set_last_move_direction() -> void:
 	if raw_input != Vector2.ZERO:
 		last_movement_direction = move_direction
 
+func swap_weapons() -> void:
+	var stored_weapon : WeaponInstance = equipped_weapon
+	equipped_weapon = sub_weapon
+	sub_weapon = stored_weapon
+	equip_weapon(equipped_weapon)
+	
 func set_dash_buffer_time() -> void:
 	dash_buffer_timer = dash_buffer_time
 
@@ -229,3 +246,21 @@ func check_if_is_locked_on_enemy(enemy : TestEnemy) -> void:
 func enemy_died(enemy : TestEnemy) -> void:
 	if locked_on_enemy and locked_on_enemy == enemy:
 		GameManager.lock_on_released.emit()
+
+func equip_weapon(weapon_instance : WeaponInstance) -> void:
+	attack_component.hit_box = null
+	
+	var weapon_data : WeaponData = weapon_instance.weapon_data
+	var weapon_scene  = weapon_data.weapon_scene.instantiate()
+	
+	if right_hand_connection_point.get_child(0):
+		right_hand_connection_point.get_child(0).queue_free()
+	
+	right_hand_connection_point.add_child(weapon_scene)
+	
+	if weapon_data.weapon_type == weapon_data.WEAPON_TYPE.ENERGY_SWORD_SHIELD:
+		weapon_scene.hit_box.parent = self
+		attack_component.hit_box = weapon_scene.hit_box
+	
+func fire_pistol() -> void:
+	GameManager.gun_fired.emit(self, model.global_transform.basis.z, get_parent(), model.rotation)

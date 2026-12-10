@@ -54,8 +54,5 @@ func process_physics(_delta: float) -> State:
 		return idle_state
 	
 	parent.move_and_slide()
-	
-	
-	
-	
+
 	return null

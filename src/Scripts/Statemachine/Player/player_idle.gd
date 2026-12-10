@@ -3,6 +3,7 @@ class_name PlayerIdle extends State
 @export var run_state : State
 @export var dash_state : State
 @export var sword_swing_1 : State
+@export var shoot_state : State
 
 func enter() -> void:
 	parent.play_animation(&"Idle")
@@ -23,7 +24,10 @@ func process_physics(_delta: float) -> State:
 	
 	if Input.is_action_just_pressed("main_weapon_attack"):
 		#check the weapon type we have equipped and return the expected state
-		return sword_swing_1
+		if parent.equipped_weapon.weapon_data.weapon_type == WeaponData.WEAPON_TYPE.ENERGY_SWORD_SHIELD:
+			return sword_swing_1
+		elif parent.equipped_weapon.weapon_data.weapon_type == WeaponData.WEAPON_TYPE.PLASMA_PISTOL and GameManager.current_energy >= parent.equipped_weapon.weapon_data.energy_consumption:
+			return shoot_state
 	
 	var raw_input := Input.get_vector("move_left","move_right","move_forward","move_backwards")
 

@@ -21,6 +21,8 @@ func process_frame(_delta: float) -> State:
 func process_physics(_delta: float) -> State:
 	if parent.timer.time_left <=0:
 		if parent.check_if_player_in_range():
+			parent.play_animation(&"idle werewolf")
 			return attack_recovery_state
+		parent.play_animation(&"idle werewolf")
 		return chase_state
 	return null

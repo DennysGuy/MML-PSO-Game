@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://b0e5xduv4d4ak"]
+
+[ext_resource type="Script" uid="uid://cdayfhjilaaee" path="res://src/Scripts/Weapons/plasma_bullet.gd" id="1_nvtpp"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_oq1um"]
+albedo_color = Color(0, 0.58977526, 0.57853794, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nvtpp"]
+size = Vector3(0.30126953, 0.288208, 0.30570984)
+
+[node name="PlasmaBullet" type="Node3D" unique_id=270491683]
+script = ExtResource("1_nvtpp")
+speed = 60.0
+
+[node name="CSGSphere3D" type="CSGSphere3D" parent="." unique_id=1053502623]
+material_override = SubResource("StandardMaterial3D_oq1um")
+radius = 0.12265963
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1944179760]
+collision_layer = 12
+collision_mask = 12
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=39485997]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.004638672, 0.008728027, -0.0012588501)
+shape = SubResource("BoxShape3D_nvtpp")
+
+[connection signal="area_entered" from="Area3D" to="." method="_on_area_3d_area_entered"]

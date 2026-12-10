@@ -21,6 +21,7 @@ enum DAMAGE_TYPE {PHYSICAL, ENERGY}
 @export var attack_speed : float = 1.0
 @export var stagger_chance : float
 @export var accuracy : float
+@export var energy_consumption : float
 
 #place holder stat names
 enum STAT_SCALE {STRENGTH, DEXTERITY, LUCK, INTELLIGENCE}

@@ -3,19 +3,19 @@
 [ext_resource type="Script" uid="uid://dlqh0ampefcru" path="res://src/Scripts/test_enemy.gd" id="1_2bq8m"]
 [ext_resource type="Texture2D" uid="uid://dnsq2to77lpxp" path="res://Assets/Graphics/Models/Monsters/RAVENHIDE_hombre lobo texture.png" id="2_arkax"]
 [ext_resource type="Script" uid="uid://d34i45to0pyx" path="res://src/Scripts/Statemachine/statemachine.gd" id="3_oxkay"]
-[ext_resource type="Script" uid="uid://dfo7n6u4x1k21" path="res://src/Scripts/Statemachine/ENemies/enemy_basic_idle.gd" id="4_i85a4"]
-[ext_resource type="Script" uid="uid://dg576jgduslwf" path="res://src/Scripts/Statemachine/ENemies/basic_enemy_patrol.gd" id="5_sncj6"]
-[ext_resource type="Script" uid="uid://cmmlf4vcjcmls" path="res://src/Scripts/Statemachine/ENemies/basic_enemy_attack.gd" id="6_8qq0w"]
-[ext_resource type="Script" uid="uid://b5aub4rfdqgpn" path="res://src/Scripts/Statemachine/ENemies/enemy_basic_hurt.gd" id="6_mhr1u"]
-[ext_resource type="Script" uid="uid://d1pvav4jt86d0" path="res://src/Scripts/Statemachine/ENemies/enemy_basic_dead.gd" id="7_a838c"]
+[ext_resource type="Script" uid="uid://dfo7n6u4x1k21" path="res://src/Scripts/Statemachine/Enemies/enemy_basic_idle.gd" id="4_g1p71"]
+[ext_resource type="Script" uid="uid://dg576jgduslwf" path="res://src/Scripts/Statemachine/Enemies/basic_enemy_patrol.gd" id="5_23vv0"]
+[ext_resource type="Script" uid="uid://cmmlf4vcjcmls" path="res://src/Scripts/Statemachine/Enemies/basic_enemy_attack.gd" id="6_ar1po"]
+[ext_resource type="Script" uid="uid://67qjws0rkp2o" path="res://src/Scripts/Statemachine/Enemies/basic_enemy_chase.gd" id="7_pvur8"]
+[ext_resource type="Script" uid="uid://b5aub4rfdqgpn" path="res://src/Scripts/Statemachine/Enemies/enemy_basic_hurt.gd" id="8_elqh2"]
 [ext_resource type="PackedScene" uid="uid://bii0reklqadwi" path="res://src/Scenes/Utilities/HurtBox.tscn" id="9_08kfh"]
-[ext_resource type="Script" uid="uid://67qjws0rkp2o" path="res://src/Scripts/Statemachine/ENemies/basic_enemy_chase.gd" id="9_arkax"]
 [ext_resource type="PackedScene" uid="uid://dudlk55237cnr" path="res://src/Scenes/Utilities/HealthComponent.tscn" id="9_mt20f"]
+[ext_resource type="Script" uid="uid://d1pvav4jt86d0" path="res://src/Scripts/Statemachine/Enemies/enemy_basic_dead.gd" id="9_rn74s"]
 [ext_resource type="PackedScene" uid="uid://byfj43jyjj854" path="res://src/Scenes/Utilities/AttackComponent.tscn" id="10_arkax"]
 [ext_resource type="PackedScene" uid="uid://c6avdccs8iyd3" path="res://src/Scenes/Utilities/HitBox.tscn" id="10_pse54"]
-[ext_resource type="Script" uid="uid://dg7s8071v3hyt" path="res://src/Scenes/Levels/roar.gd" id="10_ysnrg"]
-[ext_resource type="Script" uid="uid://bs35xfkw2od0k" path="res://src/Scripts/Statemachine/ENemies/basic_enemy_attack_recovery.gd" id="11_5ug7v"]
-[ext_resource type="Script" uid="uid://ddnlifdanwgqv" path="res://src/Scripts/Statemachine/ENemies/basic_enemy_return_home.gd" id="12_g1p71"]
+[ext_resource type="Script" path="res://src/Scenes/Levels/roar.gd" id="10_ysnrg"]
+[ext_resource type="Script" uid="uid://bs35xfkw2od0k" path="res://src/Scripts/Statemachine/Enemies/basic_enemy_attack_recovery.gd" id="11_j24rx"]
+[ext_resource type="Script" uid="uid://ddnlifdanwgqv" path="res://src/Scripts/Statemachine/Enemies/basic_enemy_return_home.gd" id="12_3irxh"]
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_ysnrg"]
 properties/0/path = NodePath(".:rotation")
@@ -8221,34 +8221,34 @@ script = ExtResource("3_oxkay")
 initial_state = NodePath("Idle")
 
 [node name="Idle" type="Node" parent="Statemachine" unique_id=1920575510 node_paths=PackedStringArray("roar_state", "patrol_state")]
-script = ExtResource("4_i85a4")
+script = ExtResource("4_g1p71")
 roar_state = NodePath("../Roar")
 patrol_state = NodePath("../Patrol")
 
 [node name="Patrol" type="Node" parent="Statemachine" unique_id=300316216 node_paths=PackedStringArray("return_home_state", "idle_state", "roar_state")]
-script = ExtResource("5_sncj6")
+script = ExtResource("5_23vv0")
 return_home_state = NodePath("../ReturnHome")
 idle_state = NodePath("../Idle")
 roar_state = NodePath("../Roar")
 
 [node name="Attack" type="Node" parent="Statemachine" unique_id=130992141 node_paths=PackedStringArray("chase_state", "attack_recovery_state")]
-script = ExtResource("6_8qq0w")
+script = ExtResource("6_ar1po")
 chase_state = NodePath("../Chase")
 attack_recovery_state = NodePath("../AttackRecovery")
 
 [node name="Chase" type="Node" parent="Statemachine" unique_id=1132133812 node_paths=PackedStringArray("attack_state", "return_home_state")]
-script = ExtResource("9_arkax")
+script = ExtResource("7_pvur8")
 attack_state = NodePath("../Attack")
 return_home_state = NodePath("../ReturnHome")
 
 [node name="Hurt" type="Node" parent="Statemachine" unique_id=1849001804 node_paths=PackedStringArray("idle_state", "chase_state", "attack_recovery_state")]
-script = ExtResource("6_mhr1u")
+script = ExtResource("8_elqh2")
 idle_state = NodePath("../Idle")
 chase_state = NodePath("../Chase")
 attack_recovery_state = NodePath("../AttackRecovery")
 
 [node name="Dead" type="Node" parent="Statemachine" unique_id=1239852502]
-script = ExtResource("7_a838c")
+script = ExtResource("9_rn74s")
 
 [node name="Roar" type="Node" parent="Statemachine" unique_id=1537083888 node_paths=PackedStringArray("attack_state", "chase_state")]
 script = ExtResource("10_ysnrg")
@@ -8256,11 +8256,11 @@ attack_state = NodePath("../Attack")
 chase_state = NodePath("../Chase")
 
 [node name="AttackRecovery" type="Node" parent="Statemachine" unique_id=1916054062 node_paths=PackedStringArray("attack_state")]
-script = ExtResource("11_5ug7v")
+script = ExtResource("11_j24rx")
 attack_state = NodePath("../Attack")
 
 [node name="ReturnHome" type="Node" parent="Statemachine" unique_id=496916022 node_paths=PackedStringArray("idle_state")]
-script = ExtResource("12_g1p71")
+script = ExtResource("12_3irxh")
 idle_state = NodePath("../Idle")
 
 [node name="HealthComponent" parent="." unique_id=673540492 node_paths=PackedStringArray("parent") instance=ExtResource("9_mt20f")]

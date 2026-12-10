@@ -6,6 +6,7 @@ var dash_direction : Vector3
 
 @export var idle_state : State
 @export var sword_swing_1 : State
+@export var shoot_state : State
 
 func enter() -> void:
 	parent.set_last_move_direction()
@@ -36,7 +37,10 @@ func process_physics(_delta: float) -> State:
 		parent.velocity.z = dash_direction.z * parent.dash_speed
 	else:
 		if relevant_button_pressed:
-			return sword_swing_1
+			if parent.equipped_weapon.weapon_data.weapon_type == WeaponData.WEAPON_TYPE.ENERGY_SWORD_SHIELD:
+				return sword_swing_1
+			elif parent.equipped_weapon.weapon_data.weapon_type == WeaponData.WEAPON_TYPE.PLASMA_PISTOL and GameManager.current_energy >= parent.equipped_weapon.weapon_data.energy_consumption:
+				return shoot_state
 		
 		return idle_state
 		

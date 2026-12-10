@@ -25,6 +25,7 @@ class_name Entity extends CharacterBody3D
 @export var attack_component : AttackComponent
 
 var can_hurt : bool = true
+var can_re_enter_state : bool = false
 var aggrod : bool = false
 
 @export_group("Entity Animation")

@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://cbmgykhflrxqf"]
+
+[ext_resource type="PackedScene" uid="uid://c6avdccs8iyd3" path="res://src/Scenes/Utilities/HitBox.tscn" id="1_7wcg5"]
+[ext_resource type="Script" uid="uid://dy77psghg5gt3" path="res://src/Scripts/Weapons/basic_sword.gd" id="1_ax6lw"]
+[ext_resource type="PackedScene" uid="uid://c45pbhsfu76xl" path="res://Assets/Graphics/PSX Sword/GLB/sword_psx.glb" id="2_8u7yl"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_wucfe"]
+radius = 0.18701172
+height = 0.9097595
+
+[node name="BasicSword" type="Node3D" unique_id=1918336070 node_paths=PackedStringArray("hit_box")]
+script = ExtResource("1_ax6lw")
+hit_box = NodePath("HitBox")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=75561704]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.42653167)
+visible = false
+size = Vector3(0.057739258, 0.032592773, 1.0915222)
+
+[node name="sword_psx" parent="." unique_id=840479782 instance=ExtResource("2_8u7yl")]
+transform = Transform3D(3.821371e-16, 8.742278e-09, 0.2, 0.2, -8.742278e-09, 0, 8.742278e-09, 0.2, -8.742278e-09, 0, 0, 0.5174068)
+
+[node name="HitBox" parent="." unique_id=1102678343 instance=ExtResource("1_7wcg5")]
+transform = Transform3D(0.9999999, 0, 0, 0, -4.3711385e-08, -0.99999994, 0, 0.99999994, -4.3711385e-08, 0, 0, 0.6315881)
+monitoring = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HitBox" unique_id=255306159]
+transform = Transform3D(1.0000033, 3.7252903e-07, 4.3958426e-07, -1.4901161e-07, 1.0000019, 1.7881393e-07, 2.9802322e-08, -7.4505806e-07, 1.0000002, 5.9604645e-08, 0.22007859, -2.9802322e-07)
+shape = SubResource("CapsuleShape3D_wucfe")
+
+[connection signal="area_entered" from="HitBox" to="HitBox" method="_on_area_entered"]
