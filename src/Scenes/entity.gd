@@ -57,8 +57,6 @@ func sync_pos(pos:Vector3) -> void:
 func change_wellness_state(current_health : int) -> void:
 	print("CURRENT HEALTH: %s" % current_health)
 	
-	
-	
 	if current_health <= 0:
 		state_machine.change_state(dead_state)
 	else:

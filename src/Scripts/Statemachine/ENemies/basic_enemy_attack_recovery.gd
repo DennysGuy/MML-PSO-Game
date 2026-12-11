@@ -4,7 +4,7 @@ class_name BasicEnemyAttackRecovery extends State
 
 func enter() -> void:
 	parent.play_animation(&"idle werewolf")
-	parent.timer.wait_time = 1.5
+	parent.timer.wait_time = 1.0
 	parent.timer.start()
 
 func exit() -> void:
@@ -17,7 +17,6 @@ func process_frame(_delta: float) -> State:
 	return null
 
 func process_physics(_delta: float) -> State:
-	
 	if parent.timer.time_left <= 0:
 		return attack_state
 	

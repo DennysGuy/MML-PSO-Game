@@ -32,6 +32,7 @@ func _ready() -> void:
 		equip_weapon(equipped_weapon)
 	GameManager.enemy_hurt.connect(check_if_is_locked_on_enemy)
 	GameManager.enemy_died.connect(enemy_died)
+	GameManager.enemy_died.connect(choose_lock_on_target)
 	camera.current = is_multiplayer_authority()
 	animation_player.speed_scale = 1.0
 	state_machine.init(self)
@@ -134,7 +135,7 @@ func set_lock_on_camera(delta: float) -> void:
 	5.0 * delta
 	)
 
-func choose_lock_on_target() -> void:
+func choose_lock_on_target(enemy : TestEnemy = null) -> void:
 	
 	if get_tree().get_nodes_in_group("Enemies").is_empty():
 		return
@@ -143,6 +144,10 @@ func choose_lock_on_target() -> void:
 	for child in get_tree().get_nodes_in_group("Enemies"):
 		if camera.is_position_behind(child.global_position):
 			continue	
+		
+		if child == enemy:
+			return
+		
 		if !closest_target:
 			closest_target = child
 		else:
@@ -153,7 +158,7 @@ func choose_lock_on_target() -> void:
 	locked_on_enemy = closest_target
 	if locked_on_enemy and is_instance_valid(locked_on_enemy):
 		GameManager.enemy_locked_on.emit(locked_on_enemy.enemy_name, locked_on_enemy.health_component.current_health, locked_on_enemy.health_component.max_health)
-
+	
 func switch_lock_on_target(direction : int) -> void:
 	if !is_instance_valid(locked_on_enemy):
 		return
@@ -166,6 +171,10 @@ func switch_lock_on_target(direction : int) -> void:
 	var enemies = get_tree().get_nodes_in_group("Enemies")
 	
 	for enemy in enemies:
+		
+		if enemy.health_component.current_health <= 0:
+			continue
+		
 		if enemy == locked_on_enemy:
 			continue
 		

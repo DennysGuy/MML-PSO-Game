@@ -1,6 +1,6 @@
 class_name BasicEnemyChase extends State
 
-@export var attack_state : State
+@export var attack_recovery_state : State
 @export var return_home_state : State
 
 func enter() -> void:
@@ -28,6 +28,6 @@ func process_physics(_delta: float) -> State:
 	parent.move_and_slide()
 	
 	if parent.check_if_player_in_range():
-		return attack_state
+		return attack_recovery_state
 	
 	return null

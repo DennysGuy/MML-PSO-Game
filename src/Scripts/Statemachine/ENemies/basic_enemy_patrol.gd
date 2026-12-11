@@ -32,8 +32,8 @@ func process_physics(_delta: float) -> State:
 	
 	parent.move_and_slide()
 	
-	if parent.check_if_player_detected():
-		return roar_state
+	#if parent.check_if_player_detected():
+		#return roar_state
 	
 	if parent.global_position.distance_to(parent.home_position) > parent.max_radius:
 		return return_home_state

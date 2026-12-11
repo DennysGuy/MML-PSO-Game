@@ -21,9 +21,6 @@ func process_frame(_delta: float) -> State:
 
 func process_physics(_delta: float) -> State:
 	
-	if parent.check_if_player_detected():
-		return roar_state
-	
 	if parent.timer.time_left <= 0:
 		return patrol_state
 	

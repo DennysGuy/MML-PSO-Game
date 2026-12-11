@@ -2,6 +2,7 @@ class_name BasicEnemyDead extends State
 
 
 func enter() -> void:
+	GameManager.enemy_died.emit(parent)
 	parent.play_animation(&"death werewolf_002")
 	parent.timer.wait_time = 2.0
 	parent.timer.start()

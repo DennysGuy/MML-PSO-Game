@@ -5,6 +5,7 @@ class_name BasicEnemyRoar extends State
 @export var chase_state : State
 
 func enter() -> void:
+	parent.aggrod = true
 	parent.play_animation(&"roar werewolf")
 	parent.timer.wait_time = 2.7
 	parent.timer.start()
