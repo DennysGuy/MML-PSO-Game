@@ -28,4 +28,13 @@ monitoring = false
 transform = Transform3D(1.0000033, 3.7252903e-07, 4.3958426e-07, -1.4901161e-07, 1.0000019, 1.7881393e-07, 2.9802322e-08, -7.4505806e-07, 1.0000002, 5.9604645e-08, 0.22007859, -2.9802322e-07)
 shape = SubResource("CapsuleShape3D_wucfe")
 
+[node name="Trail3D" type="Trail3D" parent="." unique_id=1253983737]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.026440859, 0, 0.702019)
+custom_aabb = AABB(-0.534, -0.534, -0.534, 1.068, 1.068, 1.068)
+emitting = false
+width = 0.534
+color = Color(1, 0.688, 0.61, 0.5058824)
+tiling_mode = 0
+min_section_length = 0.42
+
 [connection signal="area_entered" from="HitBox" to="HitBox" method="_on_area_entered"]

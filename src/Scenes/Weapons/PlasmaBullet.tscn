@@ -3,10 +3,14 @@
 [ext_resource type="Script" uid="uid://cdayfhjilaaee" path="res://src/Scripts/Weapons/plasma_bullet.gd" id="1_nvtpp"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_oq1um"]
-albedo_color = Color(0, 0.58977526, 0.57853794, 1)
+albedo_color = Color(3.080368e-06, 0.8814822, 0.87006354, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_nvtpp"]
 size = Vector3(0.30126953, 0.288208, 0.30570984)
+
+[sub_resource type="Curve" id="Curve_8u7yl"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
 
 [node name="PlasmaBullet" type="Node3D" unique_id=270491683]
 script = ExtResource("1_nvtpp")
@@ -23,5 +27,13 @@ collision_mask = 12
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=39485997]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.004638672, 0.008728027, -0.0012588501)
 shape = SubResource("BoxShape3D_nvtpp")
+
+[node name="Trail3D" type="Trail3D" parent="." unique_id=1492653802]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.01728049)
+custom_aabb = AABB(-0.25, -0.25, -0.25, 0.5, 0.5, 0.5)
+lifetime = 0.3
+width = 0.25
+width_curve = SubResource("Curve_8u7yl")
+color = Color(0.56811154, 1, 0.9371993, 1)
 
 [connection signal="area_entered" from="Area3D" to="." method="_on_area_3d_area_entered"]

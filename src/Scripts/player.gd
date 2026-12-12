@@ -26,6 +26,8 @@ var dash_button_pressed : bool = false
 var equipped_weapon : WeaponInstance = preload("uid://b0bch76vur7p1")
 var sub_weapon : WeaponInstance = preload("uid://n22cx2k4xxgq")
 
+var weapon_scene : Node3D
+
 func _ready() -> void:
 	super()
 	if equipped_weapon:
@@ -260,15 +262,16 @@ func equip_weapon(weapon_instance : WeaponInstance) -> void:
 	attack_component.hit_box = null
 	
 	var weapon_data : WeaponData = weapon_instance.weapon_data
-	var weapon_scene  = weapon_data.weapon_scene.instantiate()
+	var weapon  = weapon_data.weapon_scene.instantiate()
 	
 	if right_hand_connection_point.get_child(0):
 		right_hand_connection_point.get_child(0).queue_free()
 	
-	right_hand_connection_point.add_child(weapon_scene)
+	right_hand_connection_point.add_child(weapon)
+	weapon_scene = weapon
 	
 	if weapon_data.weapon_type == weapon_data.WEAPON_TYPE.ENERGY_SWORD_SHIELD:
-		weapon_scene.hit_box.parent = self
+		weapon.hit_box.parent = self
 		attack_component.hit_box = weapon_scene.hit_box
 	
 func fire_pistol() -> void:

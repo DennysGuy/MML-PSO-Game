@@ -12,7 +12,7 @@ func enter() -> void:
 	parent.play_animation(&"Swing1")
 	parent.state_timer.wait_time = parent.animation_player.current_animation_length
 	parent.state_timer.start()
-	
+	parent.weapon_scene.enable_trail()
 	if !parent.locked_on_enemy:
 		parent.model.rotation.y = atan2(parent.last_movement_direction.x,parent.last_movement_direction.z)
 	else:
@@ -20,6 +20,7 @@ func enter() -> void:
 		
 	dash_direction = parent.model.transform.basis.z
 func exit() -> void:
+	parent.weapon_scene.disable_trail()
 	buffer_time = 5.0
 	parent.animation_player.speed_scale = 1.0
 	parent.attack_component.finish_attack()

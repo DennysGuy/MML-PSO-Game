@@ -46,7 +46,7 @@ spawn_path = NodePath("../Players")
 [node name="Terrain_1" parent="." unique_id=1627069497 instance=ExtResource("3_qq7ux")]
 transform = Transform3D(20, 0, 0, 0, 20, 0, 0, 0, 20, 47.209965, -0.89252114, -57.264343)
 
-[node name="Terrain_1" parent="Terrain_1" index="0" unique_id=428588750]
+[node name="Terrain_1" parent="Terrain_1" index="0" unique_id=985804560]
 transform = Transform3D(1, 0, 0, 0, 1, -4.3711392e-08, 0, 4.3711392e-08, 1, 6.340332, 0.018959224, -3.1797588)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Terrain_1/Terrain_1" index="0" unique_id=1388238198]
