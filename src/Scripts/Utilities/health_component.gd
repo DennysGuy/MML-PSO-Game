@@ -12,7 +12,8 @@ func _ready() -> void:
 	
 	if parent and parent is Player:
 		GameManager.player_health_changed.emit(current_health)
-	
+
+@rpc("any_peer", "reliable")
 func receive_damage(damage : int) -> void:
 	current_health -= damage
 	

@@ -273,6 +273,10 @@ func equip_weapon(weapon_instance : WeaponInstance) -> void:
 	if weapon_data.weapon_type == weapon_data.WEAPON_TYPE.ENERGY_SWORD_SHIELD:
 		weapon.hit_box.parent = self
 		attack_component.hit_box = weapon_scene.hit_box
-	
+
+@rpc("call_local", "reliable")
 func fire_pistol() -> void:
 	GameManager.gun_fired.emit(self, model.global_transform.basis.z, get_parent(), model.rotation)
+
+func fire_gun() -> void:
+	fire_pistol.rpc()

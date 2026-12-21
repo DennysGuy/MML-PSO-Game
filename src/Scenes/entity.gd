@@ -34,7 +34,7 @@ var current_animation : String  = &""
 
 func _ready() -> void:
 	if health_component:
-		health_component.damage_applied.connect(change_wellness_state)
+		health_component.damage_applied.connect(apply_damage)
 
 func play_animation(animation_name : String) -> void:
 	if current_animation == animation_name:
@@ -53,12 +53,20 @@ func sync_animation(animation_name: StringName):
 func sync_pos(pos:Vector3) -> void:
 	global_position = pos
 
-@rpc("authority", "call_remote", "reliable")
+@rpc("authority", "call_local", "reliable")
 func change_wellness_state(current_health : int) -> void:
-	print("CURRENT HEALTH: %s" % current_health)
+	print(
+		"Peer: ", multiplayer.get_unique_id(),
+		" | Enemy: ,", get_instance_id(),
+		" | Authority: ", get_multiplayer_authority(),
+		" | Health: ", current_health
+	)
 	
 	if current_health <= 0:
 		state_machine.change_state(dead_state)
 	else:
 		if hurt_state:
 			state_machine.change_state(hurt_state)
+
+func apply_damage(current_health : int) -> void:
+	change_wellness_state.rpc(current_health)

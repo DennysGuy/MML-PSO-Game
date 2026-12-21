@@ -21,6 +21,7 @@ const MIN_DISTANCE_TO_PLAYER : int = 1.5
 
 func _ready() -> void:
 	super()
+	self.set_multiplayer_authority(1)
 	health_component.damage_applied.connect(play_hurt_squish)
 	home_position = global_position
 	state_machine.init(self)
@@ -75,4 +76,8 @@ func _on_player_detector_body_entered(body: Node3D) -> void:
 		state_machine.change_state(roar)
 
 func play_hurt_squish(current_health : int) -> void:
+	hurt_squish.rpc()
+
+@rpc("authority","call_local","reliable")
+func hurt_squish() -> void:
 	hurt_animation_player.play("HurtSquish")
