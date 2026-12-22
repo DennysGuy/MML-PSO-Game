@@ -28,6 +28,11 @@ func _on_area_entered(area: Area3D) -> void:
 	if area in hit_targets:
 		return
 	
+	if area.get_parent() is TestEnemy and parent is Player:
+		var area_parent : TestEnemy = area.get_parent()
+		area_parent.player = parent
+	
 	hit_targets.append(area)
 	
 	area.receive_damage(damage)
+	

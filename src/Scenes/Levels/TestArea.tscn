@@ -56,4 +56,10 @@ shape = SubResource("ConcavePolygonShape3D_qq7ux")
 
 [node name="HUD" parent="." unique_id=1538628718 instance=ExtResource("4_jnk1f")]
 
+[node name="ProjectileMultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=576401614]
+_spawnable_scenes = PackedStringArray("uid://b0e5xduv4d4ak")
+spawn_path = NodePath("../Projectiles")
+
+[node name="Projectiles" type="Node" parent="." unique_id=275020138]
+
 [editable path="Terrain_1"]

@@ -55,12 +55,12 @@ func sync_pos(pos:Vector3) -> void:
 
 @rpc("authority", "call_local", "reliable")
 func change_wellness_state(current_health : int) -> void:
-	print(
-		"Peer: ", multiplayer.get_unique_id(),
-		" | Enemy: ,", get_instance_id(),
-		" | Authority: ", get_multiplayer_authority(),
-		" | Health: ", current_health
-	)
+	#print(
+	#	"Peer: ", multiplayer.get_unique_id(),
+	#	" | Enemy: ,", get_instance_id(),
+	#	" | Authority: ", get_multiplayer_authority(),
+	#	" | Health: ", current_health
+	#)
 	
 	if current_health <= 0:
 		state_machine.change_state(dead_state)
@@ -69,4 +69,14 @@ func change_wellness_state(current_health : int) -> void:
 			state_machine.change_state(hurt_state)
 
 func apply_damage(current_health : int) -> void:
+	if multiplayer.is_server():
+		change_wellness_state.rpc(current_health)
+	else:
+		request_wellness_state.rpc_id(1, current_health)
+
+@rpc("any_peer", "call_remote", "reliable")
+func request_wellness_state(current_health : int) -> void:
+	if !multiplayer.is_server():
+		return
+	
 	change_wellness_state.rpc(current_health)

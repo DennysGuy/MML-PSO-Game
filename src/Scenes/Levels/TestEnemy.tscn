@@ -16,6 +16,7 @@
 [ext_resource type="Script" uid="uid://dg7s8071v3hyt" path="res://src/Scenes/Levels/roar.gd" id="10_ysnrg"]
 [ext_resource type="Script" uid="uid://bs35xfkw2od0k" path="res://src/Scripts/Statemachine/Enemies/basic_enemy_attack_recovery.gd" id="11_j24rx"]
 [ext_resource type="Script" uid="uid://ddnlifdanwgqv" path="res://src/Scripts/Statemachine/Enemies/basic_enemy_return_home.gd" id="12_3irxh"]
+[ext_resource type="PackedScene" uid="uid://fh71shgmqixk" path="res://src/Scenes/UI/LockOnPointer.tscn" id="17_23vv0"]
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_ysnrg"]
 properties/0/path = NodePath(".:rotation")
@@ -8461,6 +8462,10 @@ disabled = true
 [node name="Timer" type="Timer" parent="." unique_id=1147867482]
 process_callback = 0
 one_shot = true
+
+[node name="LockOnPointer" parent="." unique_id=2040083509 instance=ExtResource("17_23vv0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9511273, 0)
+visible = false
 
 [node name="HurtAnimationPlayer" type="AnimationPlayer" parent="." unique_id=1231428329]
 libraries/ = SubResource("AnimationLibrary_23vv0")

@@ -8,6 +8,8 @@ var player : Player
 
 @onready var player_detector: Area3D = $PlayerDetector
 
+@onready var lock_on_pointer: LockOnPointer = $LockOnPointer
+
 const MIN_DISTANCE_TO_PLAYER : int = 1.5
 @onready var hurt_animation_player: AnimationPlayer = $HurtAnimationPlayer
 
@@ -27,9 +29,6 @@ func _ready() -> void:
 	state_machine.init(self)
 
 func _process(delta: float) -> void:
-	if !player:
-		player = get_tree().get_first_node_in_group("Player")
-	
 	state_machine.process_frame(delta)
 
 func _physics_process(delta: float) -> void:
@@ -73,6 +72,7 @@ func play_hit_flash() -> void:
 
 func _on_player_detector_body_entered(body: Node3D) -> void:
 	if body is Player and !aggrod:
+		player = body
 		state_machine.change_state(roar)
 
 func play_hurt_squish(current_health : int) -> void:

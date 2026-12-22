@@ -73,12 +73,12 @@ func _physics_process(delta: float) -> void:
 		if !locked_on_enemy:
 			choose_lock_on_target()
 		else:
+			locked_on_enemy.lock_on_pointer.hide()
 			locked_on_enemy = null
 			GameManager.lock_on_released.emit()
 			print("This is Enemy Locked on %s" % locked_on_enemy)
 
 	if locked_on_enemy:
-		
 		if Input.is_action_just_pressed("lock_on_left") and Input.is_action_just_pressed("lock_on_right"):
 			print("Can't press both")
 		
@@ -89,7 +89,7 @@ func _physics_process(delta: float) -> void:
 			switch_lock_on_target(1)
 		
 	if Input.is_action_just_pressed("swap_weapons"):
-		swap_weapons()
+		swap_weapons.rpc()
 	
 	camera_pivot.rotation.x += camera_input_direction.y * delta
 	camera_pivot.rotation.x = clamp(camera_pivot.rotation.x, -PI/6.0, PI/3.0)
@@ -159,11 +159,14 @@ func choose_lock_on_target(enemy : TestEnemy = null) -> void:
 				
 	locked_on_enemy = closest_target
 	if locked_on_enemy and is_instance_valid(locked_on_enemy):
+		locked_on_enemy.lock_on_pointer.show()
 		GameManager.enemy_locked_on.emit(locked_on_enemy.enemy_name, locked_on_enemy.health_component.current_health, locked_on_enemy.health_component.max_health)
 	
 func switch_lock_on_target(direction : int) -> void:
 	if !is_instance_valid(locked_on_enemy):
 		return
+	
+	locked_on_enemy.lock_on_pointer.hide()
 	
 	var current_screen_position = camera.unproject_position(locked_on_enemy.global_position)
 	
@@ -204,6 +207,7 @@ func switch_lock_on_target(direction : int) -> void:
 	
 	if best_enemy:
 		locked_on_enemy = best_enemy
+		locked_on_enemy.lock_on_pointer.show()
 		print("Switched target to: ", locked_on_enemy)
 		GameManager.enemy_locked_on.emit(locked_on_enemy.enemy_name, locked_on_enemy.health_component.current_health, locked_on_enemy.health_component.max_health)
 
@@ -240,7 +244,8 @@ func set_last_move_direction() -> void:
 
 	if raw_input != Vector2.ZERO:
 		last_movement_direction = move_direction
-
+		
+@rpc("authority", "call_local", "reliable")
 func swap_weapons() -> void:
 	var stored_weapon : WeaponInstance = equipped_weapon
 	equipped_weapon = sub_weapon
@@ -258,6 +263,7 @@ func enemy_died(enemy : TestEnemy) -> void:
 	if locked_on_enemy and locked_on_enemy == enemy:
 		GameManager.lock_on_released.emit()
 
+
 func equip_weapon(weapon_instance : WeaponInstance) -> void:
 	attack_component.hit_box = null
 	
@@ -274,9 +280,9 @@ func equip_weapon(weapon_instance : WeaponInstance) -> void:
 		weapon.hit_box.parent = self
 		attack_component.hit_box = weapon_scene.hit_box
 
-@rpc("call_local", "reliable")
+#@rpc("authority","call_local", "reliable")
 func fire_pistol() -> void:
-	GameManager.gun_fired.emit(self, model.global_transform.basis.z, get_parent(), model.rotation)
+	GameManager.gun_fired.emit(self, model.global_transform.basis.z, model.rotation)
 
 func fire_gun() -> void:
 	fire_pistol.rpc()
