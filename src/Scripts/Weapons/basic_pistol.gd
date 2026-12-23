@@ -31,6 +31,7 @@ func bullet_spawn(player : Player, direction : Vector3, rot : Vector3) -> void:
 		request_shot.rpc_id(1,player, direction, rot)
 
 func server_spawn_bullet(player : Player, direction : Vector3, rot : Vector3) -> void:
+	
 	if !multiplayer.is_server():
 		return
 	

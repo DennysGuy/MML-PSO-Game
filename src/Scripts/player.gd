@@ -280,9 +280,11 @@ func equip_weapon(weapon_instance : WeaponInstance) -> void:
 		weapon.hit_box.parent = self
 		attack_component.hit_box = weapon_scene.hit_box
 
-#@rpc("authority","call_local", "reliable")
+@rpc("authority","call_local", "reliable")
 func fire_pistol() -> void:
-	GameManager.gun_fired.emit(self, model.global_transform.basis.z, model.rotation)
-
+	#GameManager.gun_fired.emit(self, model.global_transform.basis.z, model.rotation)
+	var weapon : BasicPistol = weapon_scene
+	weapon.bullet_spawn(self, model.global_transform.basis.z,model.rotation)
+	
 func fire_gun() -> void:
 	fire_pistol.rpc()

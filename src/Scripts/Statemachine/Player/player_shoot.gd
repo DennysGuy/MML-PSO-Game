@@ -29,7 +29,6 @@ func process_frame(_delta: float) -> State:
 
 func process_physics(_delta: float) -> State:
 	buffer_timer -= 5 * _delta
-	print(buffer_timer)
 	if Input.is_action_just_pressed("left_click") and buffer_timer > 0:
 		relevant_button_pressed = true
 	
