@@ -28,7 +28,7 @@ script = ExtResource("1_qq7ux")
 environment = SubResource("Environment_qq7ux")
 
 [node name="TestEnemy" parent="." unique_id=753753743 instance=ExtResource("1_juh6u")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.18079877, 9.331776)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.970942, -0.18079877, 13.19212)
 
 [node name="TestEnemy2" parent="." unique_id=565088506 instance=ExtResource("1_juh6u")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.19836, -0.18079877, 17.250072)

@@ -8394,9 +8394,10 @@ return_home_state = NodePath("../ReturnHome")
 idle_state = NodePath("../Idle")
 roar_state = NodePath("../Roar")
 
-[node name="Attack" type="Node" parent="Statemachine" unique_id=130992141 node_paths=PackedStringArray("chase_state", "attack_recovery_state")]
+[node name="Attack" type="Node" parent="Statemachine" unique_id=130992141 node_paths=PackedStringArray("chase_state", "patrol_state", "attack_recovery_state")]
 script = ExtResource("6_ar1po")
 chase_state = NodePath("../Chase")
+patrol_state = NodePath("../Patrol")
 attack_recovery_state = NodePath("../AttackRecovery")
 
 [node name="Chase" type="Node" parent="Statemachine" unique_id=1132133812 node_paths=PackedStringArray("attack_recovery_state", "return_home_state")]
@@ -8418,9 +8419,10 @@ script = ExtResource("10_ysnrg")
 attack_state = NodePath("../Attack")
 chase_state = NodePath("../Chase")
 
-[node name="AttackRecovery" type="Node" parent="Statemachine" unique_id=1916054062 node_paths=PackedStringArray("attack_state")]
+[node name="AttackRecovery" type="Node" parent="Statemachine" unique_id=1916054062 node_paths=PackedStringArray("attack_state", "patrol_state")]
 script = ExtResource("11_j24rx")
 attack_state = NodePath("../Attack")
+patrol_state = NodePath("../Patrol")
 
 [node name="ReturnHome" type="Node" parent="Statemachine" unique_id=496916022 node_paths=PackedStringArray("idle_state")]
 script = ExtResource("12_3irxh")

@@ -27,6 +27,7 @@ class_name Entity extends CharacterBody3D
 var can_hurt : bool = true
 var can_re_enter_state : bool = false
 var aggrod : bool = false
+var is_dead : bool = false
 
 @export_group("Entity Animation")
 @export var animation_player : AnimationPlayer
@@ -53,7 +54,7 @@ func sync_animation(animation_name: StringName):
 func sync_pos(pos:Vector3) -> void:
 	global_position = pos
 
-@rpc("authority", "call_local", "reliable")
+@rpc("any_peer", "call_local", "reliable")
 func change_wellness_state(current_health : int) -> void:
 	#print(
 	#	"Peer: ", multiplayer.get_unique_id(),

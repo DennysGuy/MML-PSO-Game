@@ -1,6 +1,7 @@
 class_name BasicEnemyAttackRecovery extends State
 
 @export var attack_state : State
+@export var patrol_state : State
 
 func enter() -> void:
 	parent.play_animation(&"idle werewolf")
@@ -17,7 +18,11 @@ func process_frame(_delta: float) -> State:
 	return null
 
 func process_physics(_delta: float) -> State:
-	if parent.timer.time_left <= 0:
+	if parent.player and parent.timer.time_left <= 0:
+		if parent.player.is_dead: 
+			parent.player = null
+			return patrol_state
+
 		return attack_state
 	
 	return null

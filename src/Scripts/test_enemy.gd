@@ -43,7 +43,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	state_machine.process_input(event)
 
 func check_if_player_in_range() -> bool:
-	if self.global_position.distance_to(player.global_position) <= MIN_DISTANCE_TO_PLAYER:
+	if is_instance_valid(player) and self.global_position.distance_to(player.global_position) <= MIN_DISTANCE_TO_PLAYER:
 		return true
 	
 	return false
@@ -78,6 +78,6 @@ func _on_player_detector_body_entered(body: Node3D) -> void:
 func play_hurt_squish(current_health : int) -> void:
 	hurt_squish.rpc()
 
-@rpc("authority","call_local","reliable")
+@rpc("any_peer","call_local","reliable")
 func hurt_squish() -> void:
 	hurt_animation_player.play("HurtSquish")

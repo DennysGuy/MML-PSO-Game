@@ -8,6 +8,7 @@ func enter() -> void:
 	parent.timer.start()
 	parent.can_hurt = false
 	parent.collision_shape_3d.disabled = true
+	parent.is_dead = true
 
 func exit() -> void:
 	pass

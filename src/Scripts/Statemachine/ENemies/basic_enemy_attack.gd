@@ -1,6 +1,7 @@
 class_name BasicEnemyAttack extends State
 
 @export var chase_state : State
+@export var patrol_state : State
 @export var attack_recovery_state : State
 
 func enter() -> void:
@@ -21,6 +22,10 @@ func process_frame(_delta: float) -> State:
 func process_physics(_delta: float) -> State:
 	
 	if parent.timer.time_left <= 0:
+		if parent.player and parent.player.is_dead:
+			parent.player = null
+			return patrol_state
+		
 		if !parent.check_if_player_in_range():
 			return chase_state
 		else:
