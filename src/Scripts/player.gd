@@ -39,7 +39,6 @@ func _ready() -> void:
 	animation_player.speed_scale = 1.0
 	state_machine.init(self)
 	
-
 func _enter_tree() -> void:
 	set_multiplayer_authority(int(name))
 

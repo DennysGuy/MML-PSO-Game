@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://m4g4ecvw13eg"]
+
+[ext_resource type="Script" uid="uid://bp2wm1pptoadf" path="res://src/Scripts/UI/damage_number.gd" id="1_snund"]
+
+[node name="DamageNumber" type="Node3D" unique_id=1583305890 node_paths=PackedStringArray("label_3d")]
+script = ExtResource("1_snund")
+label_3d = NodePath("Label3D")
+
+[node name="Timer" type="Timer" parent="." unique_id=2045605936]
+process_callback = 0
+one_shot = true
+autostart = true
+
+[node name="Label3D" type="Label3D" parent="." unique_id=1082504115]
+billboard = 1
+text = "30"
+font_size = 86
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

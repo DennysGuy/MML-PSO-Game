@@ -23,6 +23,7 @@ class_name Entity extends CharacterBody3D
 @export var hit_box : HitBox
 @export var health_component : HealthComponent
 @export var attack_component : AttackComponent
+@export var damage_number_marker : Marker3D
 
 var can_hurt : bool = true
 var can_re_enter_state : bool = false
@@ -56,20 +57,14 @@ func sync_pos(pos:Vector3) -> void:
 
 @rpc("any_peer", "call_local", "reliable")
 func change_wellness_state(current_health : int) -> void:
-	#print(
-	#	"Peer: ", multiplayer.get_unique_id(),
-	#	" | Enemy: ,", get_instance_id(),
-	#	" | Authority: ", get_multiplayer_authority(),
-	#	" | Health: ", current_health
-	#)
-	
 	if current_health <= 0:
 		state_machine.change_state(dead_state)
 	else:
 		if hurt_state:
 			state_machine.change_state(hurt_state)
 
-func apply_damage(current_health : int) -> void:
+func apply_damage(current_health : int, damage : int) -> void:
+	spawn_damage_label(damage)
 	if multiplayer.is_server():
 		change_wellness_state.rpc(current_health)
 	else:
@@ -81,3 +76,11 @@ func request_wellness_state(current_health : int) -> void:
 		return
 	
 	change_wellness_state.rpc(current_health)
+
+func spawn_damage_label(damage : int = 10) -> void:
+	if !damage_number_marker:
+		return
+	var damage_label : DamageNumber = preload("uid://m4g4ecvw13eg").instantiate()
+	damage_label.label_3d.text = str(damage)
+	damage_label.global_position = damage_number_marker.global_position
+	get_parent().add_child(damage_label)
