@@ -1,0 +1,9 @@
+class_name HurtBox extends Area3D
+
+@export var parent : Entity
+
+@export var health_component : HealthComponent
+
+func receive_damage(damage) -> void:
+	if parent is Entity and parent.can_hurt:
+		health_component.receive_damage(damage)

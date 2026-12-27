@@ -9,7 +9,7 @@ var camera_input_direction : Vector2 = Vector2.ZERO
 var last_movement_direction : Vector3 = Vector3.BACK
 
 var locked_on_enemy : TestEnemy = null
-var current_animation : String  = &""
+
 @export_group("Player Stats")
 @export var dash_speed : float = 120.0
 @export var swing_friction : float = 20.0
@@ -17,11 +17,29 @@ var current_animation : String  = &""
 @export_group("Utilities")
 @export var state_timer : Timer
 
+var dash_buffer_time : float = 10.0
+var dash_buffer_timer : float = 0.0
+var dash_button_pressed : bool = false
+var can_swap_weapons : bool = true
+
+@export var right_hand_connection_point: Node3D
+
+var equipped_weapon : WeaponInstance = preload("uid://b0bch76vur7p1")
+var sub_weapon : WeaponInstance = preload("uid://n22cx2k4xxgq")
+
+var weapon_scene : Node3D
+
 func _ready() -> void:
+	super()
+	if equipped_weapon:
+		equip_weapon(equipped_weapon)
+	GameManager.enemy_hurt.connect(check_if_is_locked_on_enemy)
+	GameManager.enemy_died.connect(enemy_died)
+	GameManager.enemy_died.connect(choose_lock_on_target)
 	camera.current = is_multiplayer_authority()
 	animation_player.speed_scale = 1.0
 	state_machine.init(self)
-
+	
 func _enter_tree() -> void:
 	set_multiplayer_authority(int(name))
 
@@ -48,15 +66,19 @@ func _physics_process(delta: float) -> void:
 		
 	state_machine.process_physics(delta)
 	
+	if dash_buffer_timer > 0:
+		dash_buffer_timer -= 15 * delta
+	
 	if Input.is_action_just_pressed("lock_on"):
 		if !locked_on_enemy:
 			choose_lock_on_target()
 		else:
+			locked_on_enemy.lock_on_pointer.hide()
 			locked_on_enemy = null
+			GameManager.lock_on_released.emit()
 			print("This is Enemy Locked on %s" % locked_on_enemy)
 
 	if locked_on_enemy:
-		
 		if Input.is_action_just_pressed("lock_on_left") and Input.is_action_just_pressed("lock_on_right"):
 			print("Can't press both")
 		
@@ -66,7 +88,9 @@ func _physics_process(delta: float) -> void:
 		elif Input.is_action_just_pressed("lock_on_right"):
 			switch_lock_on_target(1)
 		
-
+	if Input.is_action_just_pressed("swap_weapons") and can_swap_weapons:
+		swap_weapons.rpc()
+	
 	camera_pivot.rotation.x += camera_input_direction.y * delta
 	camera_pivot.rotation.x = clamp(camera_pivot.rotation.x, -PI/6.0, PI/3.0)
 	camera_pivot.rotation.y -= camera_input_direction.x * delta
@@ -92,10 +116,6 @@ func _physics_process(delta: float) -> void:
 	var raw_camera_input := Input.get_vector("rotate_camera_left","rotate_camera_right","rotate_camera_up","rotate_camera_down")
 	camera_input_direction = raw_camera_input * joy_stick_sensivity
 	
-@rpc
-func sync_pos(pos:Vector3) -> void:
-	global_position = pos
-
 func set_lock_on_camera(delta: float) -> void:
 	if !is_instance_valid(locked_on_enemy):
 		locked_on_enemy = null
@@ -117,7 +137,7 @@ func set_lock_on_camera(delta: float) -> void:
 	5.0 * delta
 	)
 
-func choose_lock_on_target() -> void:
+func choose_lock_on_target(enemy : TestEnemy = null) -> void:
 	
 	if get_tree().get_nodes_in_group("Enemies").is_empty():
 		return
@@ -126,6 +146,10 @@ func choose_lock_on_target() -> void:
 	for child in get_tree().get_nodes_in_group("Enemies"):
 		if camera.is_position_behind(child.global_position):
 			continue	
+		
+		if child == enemy:
+			return
+		
 		if !closest_target:
 			closest_target = child
 		else:
@@ -134,10 +158,15 @@ func choose_lock_on_target() -> void:
 				closest_target = next_target
 				
 	locked_on_enemy = closest_target
-
+	if locked_on_enemy and is_instance_valid(locked_on_enemy):
+		locked_on_enemy.lock_on_pointer.show()
+		GameManager.enemy_locked_on.emit(locked_on_enemy.enemy_name, locked_on_enemy.health_component.current_health, locked_on_enemy.health_component.max_health)
+	
 func switch_lock_on_target(direction : int) -> void:
 	if !is_instance_valid(locked_on_enemy):
 		return
+	
+	locked_on_enemy.lock_on_pointer.hide()
 	
 	var current_screen_position = camera.unproject_position(locked_on_enemy.global_position)
 	
@@ -147,6 +176,10 @@ func switch_lock_on_target(direction : int) -> void:
 	var enemies = get_tree().get_nodes_in_group("Enemies")
 	
 	for enemy in enemies:
+		
+		if enemy.health_component.current_health <= 0:
+			continue
+		
 		if enemy == locked_on_enemy:
 			continue
 		
@@ -174,21 +207,9 @@ func switch_lock_on_target(direction : int) -> void:
 	
 	if best_enemy:
 		locked_on_enemy = best_enemy
+		locked_on_enemy.lock_on_pointer.show()
 		print("Switched target to: ", locked_on_enemy)
-
-
-func play_animation(animation_name : String) -> void:
-	if current_animation == animation_name:
-		return
-	
-	current_animation = animation_name
-	
-	animation_player.play(animation_name)
-	sync_animation.rpc(animation_name)
-	
-@rpc("authority", "call_remote", "reliable")
-func sync_animation(animation_name: StringName):
-	animation_player.play(animation_name)
+		GameManager.enemy_locked_on.emit(locked_on_enemy.enemy_name, locked_on_enemy.health_component.current_health, locked_on_enemy.health_component.max_health)
 
 func rotate_player_to_locked_on_target() -> void:
 	if !locked_on_enemy:
@@ -199,4 +220,71 @@ func rotate_player_to_locked_on_target() -> void:
 	var target_angle = atan2(direction.x, direction.z)
 	
 	model.rotation.y = target_angle
+
+func enable_hit_box() -> void:
+	hit_box.monitoring = true
+
+func disable_hit_box() -> void:
+	hit_box.monitoring = false
+
+func set_last_move_direction() -> void:
+	var raw_input := Input.get_vector(
+		"move_left",
+		"move_right",
+		"move_forward",
+		"move_backwards"
+	)
+
+	var forward = camera.global_basis.z
+	var right = camera.global_basis.x
+
+	var move_direction = forward * raw_input.y + right * raw_input.x
+	move_direction.y = 0.0
+	move_direction = move_direction.normalized()
+
+	if raw_input != Vector2.ZERO:
+		last_movement_direction = move_direction
+		
+@rpc("authority", "call_local", "reliable")
+func swap_weapons() -> void:
+	var stored_weapon : WeaponInstance = equipped_weapon
+	equipped_weapon = sub_weapon
+	sub_weapon = stored_weapon
+	equip_weapon(equipped_weapon)
 	
+func set_dash_buffer_time() -> void:
+	dash_buffer_timer = dash_buffer_time
+
+func check_if_is_locked_on_enemy(enemy : TestEnemy) -> void:
+	if locked_on_enemy and enemy == locked_on_enemy:
+		GameManager.enemy_locked_on.emit(locked_on_enemy.enemy_name, locked_on_enemy.health_component.current_health, locked_on_enemy.health_component.max_health)
+
+func enemy_died(enemy : TestEnemy) -> void:
+	if locked_on_enemy and locked_on_enemy == enemy:
+		GameManager.lock_on_released.emit()
+
+
+func equip_weapon(weapon_instance : WeaponInstance) -> void:
+	attack_component.hit_box = null
+	
+	var weapon_data : WeaponData = weapon_instance.weapon_data
+	var weapon  = weapon_data.weapon_scene.instantiate()
+	
+	if right_hand_connection_point.get_child(0):
+		right_hand_connection_point.get_child(0).queue_free()
+	
+	right_hand_connection_point.add_child(weapon)
+	weapon_scene = weapon
+	
+	if weapon_data.weapon_type == weapon_data.WEAPON_TYPE.ENERGY_SWORD_SHIELD:
+		weapon.hit_box.parent = self
+		attack_component.hit_box = weapon_scene.hit_box
+
+@rpc("authority","call_local", "reliable")
+func fire_pistol() -> void:
+	#GameManager.gun_fired.emit(self, model.global_transform.basis.z, model.rotation)
+	var weapon : BasicPistol = weapon_scene
+	weapon.bullet_spawn(self, model.global_transform.basis.z,model.rotation)
+	
+func fire_gun() -> void:
+	fire_pistol.rpc()

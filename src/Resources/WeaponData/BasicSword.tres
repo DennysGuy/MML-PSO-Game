@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://bmaknv086gb2u"]
+
+[ext_resource type="Script" uid="uid://o0ca7r0y5wb0" path="res://src/Resources/weapon_data.gd" id="1_5bnax"]
+[ext_resource type="PackedScene" uid="uid://cbmgykhflrxqf" path="res://src/Scenes/Weapons/BasicSword.tscn" id="2_wnct8"]
+
+[resource]
+script = ExtResource("1_5bnax")
+weapon_name = "Basic Sword"
+weapon_level = 1
+weapon_description = "This is a basic sword for testing purposes"
+weapon_scene = ExtResource("2_wnct8")
+attack_damage = 8
+accuracy = 1.0
+metadata/_custom_type_script = "uid://o0ca7r0y5wb0"

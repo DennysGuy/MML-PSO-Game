@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="WeaponInstance" format=3 uid="uid://n22cx2k4xxgq"]
+
+[ext_resource type="Script" uid="uid://d0eerchqavoor" path="res://src/Resources/weapon_affix.gd" id="1_s431q"]
+[ext_resource type="Script" uid="uid://cwdffxhj567pq" path="res://src/Resources/weapon_instance.gd" id="2_xogqo"]
+[ext_resource type="Resource" uid="uid://bmaknv086gb2u" path="res://src/Resources/WeaponData/BasicSword.tres" id="3_xogqo"]
+
+[resource]
+script = ExtResource("2_xogqo")
+weapon_data = ExtResource("3_xogqo")
+metadata/_custom_type_script = "uid://cwdffxhj567pq"

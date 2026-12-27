@@ -6,7 +6,7 @@ extends Node
 var current_state: State
 var previous_state: State
 var initialized := false
-
+var can_reenter_state : bool
 
 # -------------------------------------------------
 # INITIALIZATION
@@ -34,7 +34,7 @@ func change_state(new_state: State) -> void:
 	assert(new_state != null, "StateMachine: change_state called with null")
 	#assert(initialized, "StateMachine: change_state called before initialization")
 
-	if current_state:
+	if current_state and !can_reenter_state:
 		current_state.exit()
 
 	previous_state = current_state
