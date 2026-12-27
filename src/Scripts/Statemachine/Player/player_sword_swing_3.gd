@@ -5,6 +5,7 @@ class_name PlayerSwordSwing3 extends State
 @export var dash_state : State
 var dash_direction : Vector3
 func enter() -> void:
+	parent.can_swap_weapons = false
 	parent.animation_player.speed_scale = 1.5
 	parent.set_dash_buffer_time()
 	parent.attack_component.start_attack()
@@ -27,6 +28,7 @@ func exit() -> void:
 	parent.animation_player.speed_scale = 1.0
 	parent.attack_component.finish_attack()
 	relevant_button_pressed = false
+	parent.can_swap_weapons = true
 
 func process_input(_event: InputEvent) -> State:
 	return null

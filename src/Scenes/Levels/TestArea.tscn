@@ -36,6 +36,24 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.19836, -0.18079877, 17.250
 [node name="TestEnemy3" parent="." unique_id=728134989 instance=ExtResource("1_juh6u")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.873722, -0.18079877, 3.117505)
 
+[node name="TestEnemy4" parent="." unique_id=1700666558 instance=ExtResource("1_juh6u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.970942, -0.18079877, -104.9812)
+
+[node name="TestEnemy5" parent="." unique_id=2082148803 instance=ExtResource("1_juh6u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.19836, -0.18079877, -100.92325)
+
+[node name="TestEnemy6" parent="." unique_id=979926972 instance=ExtResource("1_juh6u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.873722, -0.18079877, -115.05582)
+
+[node name="TestEnemy7" parent="." unique_id=2085678870 instance=ExtResource("1_juh6u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 105.31115, -0.5778086, -88.121765)
+
+[node name="TestEnemy8" parent="." unique_id=1777756993 instance=ExtResource("1_juh6u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 118.538574, -0.5778086, -84.06381)
+
+[node name="TestEnemy9" parent="." unique_id=1808712975 instance=ExtResource("1_juh6u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 108.21393, -0.5778086, -98.19638)
+
 [node name="Players" type="Node" parent="." unique_id=198627458]
 unique_name_in_owner = true
 

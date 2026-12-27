@@ -64,7 +64,7 @@ func change_wellness_state(current_health : int) -> void:
 			state_machine.change_state(hurt_state)
 
 func apply_damage(current_health : int, damage : int) -> void:
-	spawn_damage_label(damage)
+	spawn_damage_label.rpc(damage)
 	if multiplayer.is_server():
 		change_wellness_state.rpc(current_health)
 	else:
@@ -77,6 +77,7 @@ func request_wellness_state(current_health : int) -> void:
 	
 	change_wellness_state.rpc(current_health)
 
+@rpc("any_peer", "call_local", "reliable")
 func spawn_damage_label(damage : int = 10) -> void:
 	if !damage_number_marker:
 		return

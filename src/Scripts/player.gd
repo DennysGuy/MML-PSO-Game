@@ -20,6 +20,7 @@ var locked_on_enemy : TestEnemy = null
 var dash_buffer_time : float = 10.0
 var dash_buffer_timer : float = 0.0
 var dash_button_pressed : bool = false
+var can_swap_weapons : bool = true
 
 @export var right_hand_connection_point: Node3D
 
@@ -87,7 +88,7 @@ func _physics_process(delta: float) -> void:
 		elif Input.is_action_just_pressed("lock_on_right"):
 			switch_lock_on_target(1)
 		
-	if Input.is_action_just_pressed("swap_weapons"):
+	if Input.is_action_just_pressed("swap_weapons") and can_swap_weapons:
 		swap_weapons.rpc()
 	
 	camera_pivot.rotation.x += camera_input_direction.y * delta
