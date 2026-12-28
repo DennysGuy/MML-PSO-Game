@@ -17,6 +17,7 @@ var locked_on_enemy : TestEnemy = null
 @export_group("Utilities")
 @export var state_timer : Timer
 
+
 var dash_buffer_time : float = 10.0
 var dash_buffer_timer : float = 0.0
 var dash_button_pressed : bool = false
@@ -24,15 +25,10 @@ var can_swap_weapons : bool = true
 
 @export var right_hand_connection_point: Node3D
 
-var equipped_weapon : WeaponInstance = preload("uid://b0bch76vur7p1")
-var sub_weapon : WeaponInstance = preload("uid://n22cx2k4xxgq")
-
 var weapon_scene : Node3D
 
 func _ready() -> void:
 	super()
-	if equipped_weapon:
-		equip_weapon(equipped_weapon)
 	GameManager.enemy_hurt.connect(check_if_is_locked_on_enemy)
 	GameManager.enemy_died.connect(enemy_died)
 	GameManager.enemy_died.connect(choose_lock_on_target)
@@ -89,7 +85,7 @@ func _physics_process(delta: float) -> void:
 			switch_lock_on_target(1)
 		
 	if Input.is_action_just_pressed("swap_weapons") and can_swap_weapons:
-		swap_weapons.rpc()
+		equipment_component.swap_weapons.rpc()
 	
 	camera_pivot.rotation.x += camera_input_direction.y * delta
 	camera_pivot.rotation.x = clamp(camera_pivot.rotation.x, -PI/6.0, PI/3.0)
@@ -244,13 +240,6 @@ func set_last_move_direction() -> void:
 
 	if raw_input != Vector2.ZERO:
 		last_movement_direction = move_direction
-		
-@rpc("authority", "call_local", "reliable")
-func swap_weapons() -> void:
-	var stored_weapon : WeaponInstance = equipped_weapon
-	equipped_weapon = sub_weapon
-	sub_weapon = stored_weapon
-	equip_weapon(equipped_weapon)
 	
 func set_dash_buffer_time() -> void:
 	dash_buffer_timer = dash_buffer_time
@@ -264,26 +253,10 @@ func enemy_died(enemy : TestEnemy) -> void:
 		GameManager.lock_on_released.emit()
 
 
-func equip_weapon(weapon_instance : WeaponInstance) -> void:
-	attack_component.hit_box = null
-	
-	var weapon_data : WeaponData = weapon_instance.weapon_data
-	var weapon  = weapon_data.weapon_scene.instantiate()
-	
-	if right_hand_connection_point.get_child(0):
-		right_hand_connection_point.get_child(0).queue_free()
-	
-	right_hand_connection_point.add_child(weapon)
-	weapon_scene = weapon
-	
-	if weapon_data.weapon_type == weapon_data.WEAPON_TYPE.ENERGY_SWORD_SHIELD:
-		weapon.hit_box.parent = self
-		attack_component.hit_box = weapon_scene.hit_box
-
 @rpc("authority","call_local", "reliable")
 func fire_pistol() -> void:
 	#GameManager.gun_fired.emit(self, model.global_transform.basis.z, model.rotation)
-	var weapon : BasicPistol = weapon_scene
+	var weapon : BasicPistol = equipment_component.weapon_scene
 	weapon.bullet_spawn(self, model.global_transform.basis.z,model.rotation)
 	
 func fire_gun() -> void:

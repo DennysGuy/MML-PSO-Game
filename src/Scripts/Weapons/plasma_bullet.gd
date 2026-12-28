@@ -14,11 +14,12 @@ func _process(delta: float) -> void:
 func _physics_process(delta: float) -> void:
 	global_position += direction * speed * delta
 
-	if global_position.distance_to(player.global_position) >= player.equipped_weapon.weapon_data.attack_range:
+	if global_position.distance_to(player.global_position) >= player.equipment_component.equipped_weapon.weapon_data.attack_range:
 		queue_free()
 
 func _on_area_3d_area_entered(area: Area3D) -> void:
 	var parent = area.get_parent()
 	if parent is TestEnemy:
-		parent.health_component.receive_damage(4)
+		var damage = player.attack_component.calculate_player_damage()
+		parent.health_component.receive_damage(damage)
 		queue_free()

@@ -5,7 +5,7 @@ class_name WeaponData extends Resource
 @export var weapon_name : String
 @export var weapon_level : int
 @export_multiline var weapon_description : String
-enum  WEAPON_TYPE {ENERGY_SWORD_SHIELD, PLASMA_PISTOL, LONG_SWORD}
+enum  WEAPON_TYPE {ENERGY_SWORD_SHIELD, PLASMA_PISTOL, LONG_SWORD, ENEMY_WEAPON}
 @export var weapon_type : WEAPON_TYPE = WEAPON_TYPE.ENERGY_SWORD_SHIELD
 enum RARITY {COMMON, UNCOMMON, RARE, ULTRA_RARE, LEGENDARY}
 @export var rarity : RARITY = RARITY.COMMON
@@ -26,5 +26,6 @@ enum DAMAGE_TYPE {PHYSICAL, ENERGY}
 #place holder stat names
 enum STAT_SCALE {STRENGTH, DEXTERITY, LUCK, INTELLIGENCE}
 @export var stat_scaling : STAT_SCALE = STAT_SCALE.STRENGTH
+@export var scale_multiplier : float = 0.0
 #we can figure out scaling later - like which stats a weapon's attack damage scales off of 
 #for instance if it scales off of strength, dex, luck, etc (whatever stats we decide to use for this).

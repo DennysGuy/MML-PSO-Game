@@ -33,6 +33,10 @@ func _on_area_entered(area: Area3D) -> void:
 		area_parent.player = parent
 	
 	hit_targets.append(area)
-	
+	if parent is Player:
+		damage = parent.attack_component.calculate_player_damage()
+	else:
+		damage = parent.attack_component.calculate_damage()
+		
 	area.receive_damage(damage)
 	

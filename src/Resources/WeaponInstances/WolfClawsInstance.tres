@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="WeaponInstance" format=3 uid="uid://koif8krpt68u"]
+
+[ext_resource type="Script" uid="uid://d0eerchqavoor" path="res://src/Resources/weapon_affix.gd" id="1_7i236"]
+[ext_resource type="Script" uid="uid://cwdffxhj567pq" path="res://src/Resources/weapon_instance.gd" id="2_ahcfy"]
+[ext_resource type="Resource" uid="uid://yh28k5jpr2xe" path="res://src/Resources/WeaponData/WolfClaws.tres" id="3_ahcfy"]
+
+[resource]
+script = ExtResource("2_ahcfy")
+weapon_data = ExtResource("3_ahcfy")
+metadata/_custom_type_script = "uid://cwdffxhj567pq"

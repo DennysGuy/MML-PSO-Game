@@ -18,6 +18,9 @@
 [ext_resource type="Script" uid="uid://dtilpun5ywsbd" path="res://src/Scripts/Statemachine/Player/player_hurt.gd.gd" id="12_oq0kb"]
 [ext_resource type="Script" uid="uid://d2eaw8kk2nyii" path="res://src/Scripts/Statemachine/Player/player_death.gd" id="13_304qd"]
 [ext_resource type="Script" uid="uid://cqsg2u4k8h2fx" path="res://src/Scripts/Statemachine/Player/player_shoot.gd" id="17_cu16g"]
+[ext_resource type="PackedScene" uid="uid://bylraq4tqrpt" path="res://src/Scenes/Utilities/EquipmentComponent.tscn" id="19_cu16g"]
+[ext_resource type="Resource" uid="uid://n22cx2k4xxgq" path="res://src/Resources/WeaponInstances/BasicNoviceSword.tres" id="20_lmfjy"]
+[ext_resource type="Resource" uid="uid://b0bch76vur7p1" path="res://src/Resources/WeaponInstances/BasicEnergyPistol.tres" id="21_vxfxm"]
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_3oybr"]
 properties/0/path = NodePath("Model:rotation")
@@ -4231,7 +4234,7 @@ size = Vector3(0.57806396, 1.5026703, 0.6894531)
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_3oybr"]
 
-[node name="Player3D" type="CharacterBody3D" unique_id=263223335 node_paths=PackedStringArray("state_timer", "right_hand_connection_point", "state_machine", "model", "hurt_state", "dead_state", "hurt_box", "health_component", "attack_component", "damage_number_marker", "animation_player") groups=["Player"]]
+[node name="Player3D" type="CharacterBody3D" unique_id=263223335 node_paths=PackedStringArray("state_timer", "right_hand_connection_point", "state_machine", "model", "hurt_state", "dead_state", "hurt_box", "health_component", "attack_component", "equipment_component", "damage_number_marker", "animation_player") groups=["Player"]]
 script = ExtResource("1_3oybr")
 joy_stick_sensivity = 2.0
 dash_speed = 15.0
@@ -4249,6 +4252,7 @@ rotation_speed = 30.0
 hurt_box = NodePath("HurtBox")
 health_component = NodePath("HealthComponent")
 attack_component = NodePath("AttackComponent")
+equipment_component = NodePath("EquipmentComponent")
 damage_number_marker = NodePath("Marker3D")
 animation_player = NodePath("Model/AnimationPlayer")
 
@@ -4671,7 +4675,15 @@ one_shot = true
 [node name="HealthComponent" parent="." unique_id=673540492 node_paths=PackedStringArray("parent") instance=ExtResource("12_77lvp")]
 parent = NodePath("..")
 
-[node name="AttackComponent" parent="." unique_id=1600313668 instance=ExtResource("12_70prv")]
+[node name="AttackComponent" parent="." unique_id=1600313668 node_paths=PackedStringArray("equipment_component") instance=ExtResource("12_70prv")]
+equipment_component = NodePath("../EquipmentComponent")
+
+[node name="EquipmentComponent" parent="." unique_id=48193048 node_paths=PackedStringArray("parent", "attack_component", "right_hand_connection_point") instance=ExtResource("19_cu16g")]
+parent = NodePath("..")
+attack_component = NodePath("../AttackComponent")
+right_hand_connection_point = NodePath("../Model/rig/Skeleton3D/BoneAttachment3D/RightHandConnectionPoint")
+equipped_weapon = ExtResource("20_lmfjy")
+secondary_weapon = ExtResource("21_vxfxm")
 
 [node name="Marker3D" type="Marker3D" parent="." unique_id=650965650]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1844397, 0)

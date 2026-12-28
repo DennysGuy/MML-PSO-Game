@@ -75,7 +75,7 @@ func _on_player_detector_body_entered(body: Node3D) -> void:
 		player = body
 		state_machine.change_state(roar)
 
-func play_hurt_squish(current_health : int) -> void:
+func play_hurt_squish(current_health : int, damage : int) -> void:
 	hurt_squish.rpc()
 
 @rpc("any_peer","call_local","reliable")

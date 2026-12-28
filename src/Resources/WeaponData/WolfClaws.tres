@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://yh28k5jpr2xe"]
+
+[ext_resource type="Script" uid="uid://o0ca7r0y5wb0" path="res://src/Resources/weapon_data.gd" id="1_1awpj"]
+
+[resource]
+script = ExtResource("1_1awpj")
+weapon_name = "Wolf Claws"
+weapon_level = 1
+weapon_type = 3
+attack_damage = 10
+scale_multiplier = 1.0
+metadata/_custom_type_script = "uid://o0ca7r0y5wb0"

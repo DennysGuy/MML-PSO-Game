@@ -23,6 +23,7 @@ class_name Entity extends CharacterBody3D
 @export var hit_box : HitBox
 @export var health_component : HealthComponent
 @export var attack_component : AttackComponent
+@export var equipment_component : EquipmentComponent
 @export var damage_number_marker : Marker3D
 
 var can_hurt : bool = true
