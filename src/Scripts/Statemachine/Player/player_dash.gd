@@ -9,6 +9,7 @@ var dash_direction : Vector3
 @export var shoot_state : State
 
 func enter() -> void:
+	parent.dash_trail.emitting = true
 	parent.set_last_move_direction()
 	dash_timer = 2.5
 	parent.model.rotation.y = atan2(parent.last_movement_direction.x,parent.last_movement_direction.z)
@@ -17,6 +18,7 @@ func enter() -> void:
 	parent.play_animation(&"Dash")
 
 func exit() -> void:
+	parent.dash_trail.emitting = false
 	relevant_button_pressed = false
 	parent.dash_button_pressed = false
 

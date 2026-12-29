@@ -7,6 +7,7 @@ var dash_direction : Vector3
 func enter() -> void:
 	parent.can_swap_weapons = false
 	parent.set_dash_buffer_time()
+	parent.camera.start_shake(0.2)
 	parent.animation_player.speed_scale = 1.5
 	parent.attack_component.start_attack()
 	buffer_timer = buffer_time

@@ -19,7 +19,7 @@ func finish_attack() -> void:
 
 func calculate_player_damage() -> int:
 	var attribute_level : int = 0
-	print(equipment_component.equipped_weapon)
+	#print(equipment_component.equipped_weapon)
 	match equipment_component.equipped_weapon.weapon_data.stat_scaling:
 		0:
 			attribute_level = PlayerStats.player_attributes["Strength"]
@@ -30,7 +30,7 @@ func calculate_player_damage() -> int:
 		3:
 			attribute_level = PlayerStats.player_attributes["Intellect"]
 	damage = equipment_component.equipped_weapon.weapon_data.attack_damage + (attribute_level * equipment_component.equipped_weapon.weapon_data.scale_multiplier)
-	print("This is damage %s" % damage)
+	#print("This is damage %s" % damage)
 	return randi_range(damage-3,damage+2)
 
 func calculate_damage() -> int:

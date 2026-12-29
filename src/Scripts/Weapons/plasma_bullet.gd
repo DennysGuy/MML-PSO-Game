@@ -21,5 +21,5 @@ func _on_area_3d_area_entered(area: Area3D) -> void:
 	var parent = area.get_parent()
 	if parent is TestEnemy:
 		var damage = player.attack_component.calculate_player_damage()
-		parent.health_component.receive_damage(damage)
+		parent.health_component.receive_damage(player.get_multiplayer_authority(), damage)
 		queue_free()

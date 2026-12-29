@@ -12,7 +12,15 @@ corner_radius_bottom_left = 5
 shadow_color = Color(0, 0, 0, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_khatg"]
-bg_color = Color(0.6191506, 0.63012177, 7.70092e-07, 1)
+bg_color = Color(6.2569975e-06, 0.69309163, 0.6474984, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+shadow_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lmfjy"]
+bg_color = Color(0.62269926, 0.63128555, 3.85046e-07, 1)
 corner_radius_top_left = 5
 corner_radius_top_right = 5
 corner_radius_bottom_right = 5
@@ -40,6 +48,22 @@ theme_override_styles/fill = SubResource("StyleBoxFlat_khatg")
 value = 50.0
 show_percentage = false
 
+[node name="XPBar" type="ProgressBar" parent="." unique_id=1934628058]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -618.0
+offset_top = -21.0
+offset_right = 619.0
+offset_bottom = -9.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/fill = SubResource("StyleBoxFlat_lmfjy")
+value = 50.0
+show_percentage = false
+
 [node name="Label" type="Label" parent="." unique_id=1328195428]
 offset_left = 19.0
 offset_top = 14.0
@@ -54,6 +78,21 @@ offset_right = 71.0
 offset_bottom = 92.0
 text = "Energy"
 
+[node name="LevelLabel" type="Label" parent="." unique_id=323332936]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -165.0
+offset_top = -47.0
+offset_right = 166.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Level 1 - XP [0/50]"
+horizontal_alignment = 1
+
 [node name="EnemyHPTracker" parent="." unique_id=1133401048 instance=ExtResource("2_meia2")]
 visible = false
 anchors_preset = 4
@@ -67,10 +106,10 @@ grow_horizontal = 1
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_left = 13.0
-offset_top = -182.0
-offset_right = 182.0
-offset_bottom = -13.0
+offset_left = 25.0
+offset_top = -164.0
+offset_right = 139.0
+offset_bottom = -28.0
 grow_vertical = 0
 
 [node name="Title" type="Label" parent="ControlPanel" unique_id=529996257]
@@ -93,15 +132,59 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -69.0
-offset_top = -55.5
-offset_right = 69.0
-offset_bottom = 71.5
+offset_left = -48.0
+offset_top = -36.0
+offset_right = 57.40158
+offset_bottom = 61.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_font_sizes/font_size = 16
+theme_override_font_sizes/font_size = 12
 text = "Move - WASD
 Attack - Left Click
 Dash - Space Bar
 Swap Weapon - Z
 Lock On - Tab"
+
+[node name="ControlPanel2" type="Panel" parent="." unique_id=110745781]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 1097.0
+offset_top = -179.0
+offset_right = 1257.0
+offset_bottom = -26.0
+grow_vertical = 0
+
+[node name="Title" type="Label" parent="ControlPanel2" unique_id=1454401887]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -33.5
+offset_top = 2.0
+offset_right = 32.5
+offset_bottom = 25.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 16
+text = "Controls"
+
+[node name="Title2" type="Label" parent="ControlPanel2" unique_id=1461051143]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -77.500015
+offset_top = -48.5
+offset_right = 80.499985
+offset_bottom = 68.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 12
+text = "Move - Left Stick
+Attack - Square/X
+Dash - Cross/A
+Swap Weapon - Triangle/Y
+Lock On - R3
+Rotate Camera - Right Stick"

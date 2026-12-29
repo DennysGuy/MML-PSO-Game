@@ -16,7 +16,10 @@ var locked_on_enemy : TestEnemy = null
 
 @export_group("Utilities")
 @export var state_timer : Timer
+@export var stats_component : StatsComponent
+@export var hud : HUD
 
+@onready var dash_trail: Trail3D = $Model/DashTrail
 
 var dash_buffer_time : float = 10.0
 var dash_buffer_timer : float = 0.0
@@ -32,6 +35,11 @@ func _ready() -> void:
 	GameManager.enemy_hurt.connect(check_if_is_locked_on_enemy)
 	GameManager.enemy_died.connect(enemy_died)
 	GameManager.enemy_died.connect(choose_lock_on_target)
+	
+	if is_multiplayer_authority():
+		stats_component.xp_awarded.connect(spawn_xp_label)
+	
+	hud.visible = is_multiplayer_authority()
 	camera.current = is_multiplayer_authority()
 	animation_player.speed_scale = 1.0
 	state_machine.init(self)
@@ -261,3 +269,9 @@ func fire_pistol() -> void:
 	
 func fire_gun() -> void:
 	fire_pistol.rpc()
+
+func spawn_xp_label(amount : int) -> void:
+	var xp_label : DamageNumber = preload("uid://m4g4ecvw13eg").instantiate()
+	xp_label.label_3d.text = "+%s XP" % amount
+	xp_label.global_position = damage_number_marker.global_position
+	get_parent().add_child(xp_label)

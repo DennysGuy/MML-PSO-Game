@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://bp58fo8csyxmr" path="res://src/Scripts/Statemachine/Player/player_run.gd" id="5_t5wo0"]
 [ext_resource type="Script" uid="uid://dmvebl5dsm5p0" path="res://src/Scripts/Statemachine/Player/player_dash.gd" id="7_iqpho"]
 [ext_resource type="Script" uid="uid://cfljpk5kh2pn0" path="res://src/Scripts/Statemachine/Player/player_sword_swing_1.gd" id="7_vq6xh"]
+[ext_resource type="PackedScene" uid="uid://l8qdajro1o5h" path="res://src/Scenes/Player/PlayerCamera.tscn" id="7_vxfxm"]
 [ext_resource type="Script" uid="uid://c0ikekg1jq7g4" path="res://src/Scripts/Statemachine/Player/player_sword_swing_2.gd" id="8_vq6xh"]
 [ext_resource type="Script" uid="uid://dpdb2obk6mtvp" path="res://src/Scripts/Statemachine/Player/player_sword_swing_3.gd" id="9_rtwmi"]
 [ext_resource type="PackedScene" uid="uid://bii0reklqadwi" path="res://src/Scenes/Utilities/HurtBox.tscn" id="11_wucfe"]
@@ -18,9 +19,11 @@
 [ext_resource type="Script" uid="uid://dtilpun5ywsbd" path="res://src/Scripts/Statemachine/Player/player_hurt.gd.gd" id="12_oq0kb"]
 [ext_resource type="Script" uid="uid://d2eaw8kk2nyii" path="res://src/Scripts/Statemachine/Player/player_death.gd" id="13_304qd"]
 [ext_resource type="Script" uid="uid://cqsg2u4k8h2fx" path="res://src/Scripts/Statemachine/Player/player_shoot.gd" id="17_cu16g"]
+[ext_resource type="PackedScene" uid="uid://dufcquqshupon" path="res://src/Scenes/UI/HUD.tscn" id="18_r3gny"]
 [ext_resource type="PackedScene" uid="uid://bylraq4tqrpt" path="res://src/Scenes/Utilities/EquipmentComponent.tscn" id="19_cu16g"]
 [ext_resource type="Resource" uid="uid://n22cx2k4xxgq" path="res://src/Resources/WeaponInstances/BasicNoviceSword.tres" id="20_lmfjy"]
 [ext_resource type="Resource" uid="uid://b0bch76vur7p1" path="res://src/Resources/WeaponInstances/BasicEnergyPistol.tres" id="21_vxfxm"]
+[ext_resource type="PackedScene" uid="uid://dhfjstfhofo47" path="res://src/Scenes/Utilities/StatsComponent.tscn" id="24_ofrqc"]
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_3oybr"]
 properties/0/path = NodePath("Model:rotation")
@@ -4229,17 +4232,23 @@ _data = {
 &"swing3": ExtResource("5_mmdsl")
 }
 
+[sub_resource type="Curve" id="Curve_wq7ff"]
+_data = [Vector2(0, 0.5), 0.0, 0.0, 0, 1, Vector2(1, 0.5), 0.0, 0.0, 1, 0]
+point_count = 2
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_70prv"]
 size = Vector3(0.57806396, 1.5026703, 0.6894531)
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_3oybr"]
 
-[node name="Player3D" type="CharacterBody3D" unique_id=263223335 node_paths=PackedStringArray("state_timer", "right_hand_connection_point", "state_machine", "model", "hurt_state", "dead_state", "hurt_box", "health_component", "attack_component", "equipment_component", "damage_number_marker", "animation_player") groups=["Player"]]
+[node name="Player3D" type="CharacterBody3D" unique_id=263223335 node_paths=PackedStringArray("state_timer", "stats_component", "hud", "right_hand_connection_point", "state_machine", "model", "hurt_state", "dead_state", "hurt_box", "health_component", "attack_component", "equipment_component", "damage_number_marker", "animation_player") groups=["Player"]]
 script = ExtResource("1_3oybr")
 joy_stick_sensivity = 2.0
 dash_speed = 15.0
 swing_friction = 0.3
 state_timer = NodePath("StateTimer")
+stats_component = NodePath("StatsComponent")
+hud = NodePath("HUD")
 right_hand_connection_point = NodePath("Model/rig/Skeleton3D/BoneAttachment3D/RightHandConnectionPoint")
 state_machine = NodePath("Statemachine")
 model = NodePath("Model")
@@ -4590,6 +4599,15 @@ transform = Transform3D(1.0000005, 0, 0, 0, 1.0000005, 0, 0, 0, 1.0000005, 0.006
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Model" unique_id=1737089563]
 libraries/ = SubResource("AnimationLibrary_5s3im")
 
+[node name="DashTrail" type="Trail3D" parent="Model" unique_id=1670352647]
+transform = Transform3D(0.017750248, 0.9998424, 0, -0.9998424, 0.017750248, 0, 0, 0, 1, 0, 1.0873157, 0.45438612)
+custom_aabb = AABB(-1.5, -1.5, -1.5, 3, 3, 3)
+emitting = false
+width = 1.5
+width_curve = SubResource("Curve_wq7ff")
+color = Color(1, 1, 1, 0.59607846)
+mesh_alignment = 0
+
 [node name="HurtBox" parent="." unique_id=142214811 node_paths=PackedStringArray("parent", "health_component") instance=ExtResource("11_wucfe")]
 parent = NodePath("..")
 health_component = NodePath("../HealthComponent")
@@ -4608,8 +4626,9 @@ collision_mask = 0
 shape = SubResource("SphereShape3D_3oybr")
 spring_length = 6.0
 
-[node name="Camera3D" type="Camera3D" parent="CameraPivot/SpringArm3D" unique_id=2146012870]
+[node name="Camera3D" parent="CameraPivot/SpringArm3D" unique_id=922680069 instance=ExtResource("7_vxfxm")]
 unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, -1.7763568e-15, 1.0000001, 0, 0, 0, 1.0000001, -4.9441724e-07, 0.04938972, 5.6554766)
 
 [node name="Statemachine" type="Node" parent="." unique_id=490799941 node_paths=PackedStringArray("initial_state")]
 script = ExtResource("3_51uf3")
@@ -4672,8 +4691,12 @@ buffer_time = 10.0
 process_callback = 0
 one_shot = true
 
-[node name="HealthComponent" parent="." unique_id=673540492 node_paths=PackedStringArray("parent") instance=ExtResource("12_77lvp")]
+[node name="HUD" parent="." unique_id=1538628718 node_paths=PackedStringArray("stats_component") instance=ExtResource("18_r3gny")]
+stats_component = NodePath("../StatsComponent")
+
+[node name="HealthComponent" parent="." unique_id=673540492 node_paths=PackedStringArray("parent", "stats_component") instance=ExtResource("12_77lvp")]
 parent = NodePath("..")
+stats_component = NodePath("../StatsComponent")
 
 [node name="AttackComponent" parent="." unique_id=1600313668 node_paths=PackedStringArray("equipment_component") instance=ExtResource("12_70prv")]
 equipment_component = NodePath("../EquipmentComponent")
@@ -4684,6 +4707,8 @@ attack_component = NodePath("../AttackComponent")
 right_hand_connection_point = NodePath("../Model/rig/Skeleton3D/BoneAttachment3D/RightHandConnectionPoint")
 equipped_weapon = ExtResource("20_lmfjy")
 secondary_weapon = ExtResource("21_vxfxm")
+
+[node name="StatsComponent" parent="." unique_id=233750908 instance=ExtResource("24_ofrqc")]
 
 [node name="Marker3D" type="Marker3D" parent="." unique_id=650965650]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1844397, 0)

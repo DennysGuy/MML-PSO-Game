@@ -7689,6 +7689,7 @@ _data = {
 script = ExtResource("1_2bq8m")
 enemy_name = "Werewolf"
 max_radius = 15
+xp = 15
 state_machine = NodePath("Statemachine")
 model = NodePath("RAVENHIDE")
 dead_state = NodePath("Statemachine/Dead")
@@ -8427,6 +8428,7 @@ chase_state = NodePath("../Chase")
 script = ExtResource("11_j24rx")
 attack_state = NodePath("../Attack")
 patrol_state = NodePath("../Patrol")
+recovery_time = 0.6
 
 [node name="ReturnHome" type="Node" parent="Statemachine" unique_id=496916022 node_paths=PackedStringArray("idle_state")]
 script = ExtResource("12_3irxh")

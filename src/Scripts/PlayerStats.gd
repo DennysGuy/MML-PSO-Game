@@ -5,6 +5,7 @@ var player_stats : Dictionary = {
 	"Level": 1,
 	"Current XP": 0,
 	"Needed XP": 50,
+	"Max Health": 100,
 	"AP": 0,
 	"PDEF": 0,
 	"EDEF": 0,

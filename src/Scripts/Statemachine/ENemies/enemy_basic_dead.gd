@@ -9,6 +9,11 @@ func enter() -> void:
 	parent.can_hurt = false
 	parent.collision_shape_3d.disabled = true
 	parent.is_dead = true
+	var player_id : int = parent.last_player_id
+	if multiplayer.is_server():
+		GameManager.award_xp(player_id, parent.xp)
+	else:
+		GameManager.request_xp_reward.rpc_id(1,player_id, parent.xp)
 
 func exit() -> void:
 	pass

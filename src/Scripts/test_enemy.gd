@@ -17,9 +17,11 @@ const MIN_DISTANCE_TO_PLAYER : int = 1.5
 
 @export var enemy_name : String
 @export var max_radius : int
+@export var xp : int
 
 @onready var chase_speed : float = move_speed * 2
 
+var last_player_id : int
 
 func _ready() -> void:
 	super()
