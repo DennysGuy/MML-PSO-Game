@@ -20,6 +20,12 @@ func _physics_process(delta: float) -> void:
 func _on_area_3d_area_entered(area: Area3D) -> void:
 	var parent = area.get_parent()
 	if parent is TestEnemy:
+		
+		if !parent.can_hurt:
+			return
+		if parent.is_dead:
+			return
+			
 		var damage = player.attack_component.calculate_player_damage()
 		parent.health_component.receive_damage(player.get_multiplayer_authority(), damage)
 		queue_free()

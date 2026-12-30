@@ -17,9 +17,9 @@ func register_player(id : int, player : Node) -> void:
 func award_xp(id : int, amount : int) -> void:
 	print(players.keys())
 	if players.has(id):
-		players[id].stats_component.award_xp(amount)
+		players[id].stats_component.award_xp(id,amount)
 
-@rpc("any_peer", "call_remote", "reliable")
+@rpc("any_peer", "call_local", "reliable")
 func request_xp_reward(id : int, amount : int) -> void:
 	if !multiplayer.is_server():
 		return

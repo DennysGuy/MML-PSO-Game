@@ -15,6 +15,12 @@ func _ready() -> void:
 		GameManager.player_health_changed.emit(current_health)
 
 func receive_damage(id : int = 0, damage : int = 0) -> void:
+	if !parent.can_hurt:
+		return
+	
+	if parent.is_dead:
+		return
+	
 	current_health -= damage
 	
 	current_health = maxi(current_health, 0)

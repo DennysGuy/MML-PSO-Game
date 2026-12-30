@@ -275,3 +275,19 @@ func spawn_xp_label(amount : int) -> void:
 	xp_label.label_3d.text = "+%s XP" % amount
 	xp_label.global_position = damage_number_marker.global_position
 	get_parent().add_child(xp_label)
+
+func request_attack() -> void:
+	if not multiplayer.is_server():
+		return
+	
+	var attacker_id : int = multiplayer.get_remote_sender_id()
+
+	if !GameManager.players.has(attacker_id):
+		return
+	
+	var player = GameManager.players[attacker_id]
+	
+	if !is_instance_valid(player):
+		return
+	
+	
