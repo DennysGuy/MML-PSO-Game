@@ -58,7 +58,6 @@ func check_if_player_in_range() -> bool:
 	#
 	#return false
 
-
 func play_hit_flash() -> void:
 
 	# Get the base material (shared)

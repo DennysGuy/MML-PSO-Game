@@ -7,12 +7,12 @@ class_name PlayerSwordSwing2 extends State
 var dash_direction : Vector3
 func enter() -> void:
 	parent.can_swap_weapons = false
-	parent.animation_player.speed_scale = 1.5
+	parent.animation_player.speed_scale = 1.0
 	parent.camera.start_shake(0.2)
 	parent.set_dash_buffer_time()
 	parent.attack_component.start_attack()
 	buffer_timer = buffer_time
-	parent.play_animation(&"Swing2")
+	parent.play_animation(&"SwingCyclone")
 	parent.state_timer.wait_time = parent.animation_player.current_animation_length
 	parent.state_timer.start()
 	parent.equipment_component.weapon_scene.enable_trail()
