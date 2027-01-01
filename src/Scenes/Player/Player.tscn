@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://bercy27pl74hc" path="res://src/Scripts/player.gd" id="1_3oybr"]
 [ext_resource type="Texture2D" uid="uid://b0plwas0ape5r" path="res://Assets/Graphics/Models/LoveChann6-Death-3 (2)_LoveChan-BodyTexture.png" id="2_304qd"]
 [ext_resource type="Script" uid="uid://d34i45to0pyx" path="res://src/Scripts/Statemachine/statemachine.gd" id="3_51uf3"]
-[ext_resource type="Animation" uid="uid://cvsqdh5hf4j3s" path="res://SwingCyclone.anim" id="4_1t6rw"]
+[ext_resource type="Animation" uid="uid://bj5f8p422vi7i" path="res://SwingCyclone.anim" id="4_1t6rw"]
 [ext_resource type="Animation" uid="uid://bf7es6kctwu8u" path="res://death.anim" id="4_81vbr"]
 [ext_resource type="Animation" uid="uid://uqpved7fx1y2" path="res://ShootStationary.anim" id="4_mmdsl"]
 [ext_resource type="Script" uid="uid://pitttwl2jkx7" path="res://src/Scripts/Statemachine/Player/player_idle.gd" id="4_qw5p0"]
@@ -4633,6 +4633,17 @@ spring_length = 6.0
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, -1.7763568e-15, 1.0000001, 0, 0, 0, 1.0000001, -4.9441724e-07, 0.04938972, 5.6554766)
 
+[node name="StateTimer" type="Timer" parent="." unique_id=1290565647]
+process_callback = 0
+one_shot = true
+
+[node name="HUD" parent="." unique_id=1538628718 node_paths=PackedStringArray("stats_component") instance=ExtResource("18_r3gny")]
+stats_component = NodePath("../StatsComponent")
+
+[node name="StatsPanel" parent="HUD" index="9" unique_id=2066177387 node_paths=PackedStringArray("stats_component", "attack_component")]
+stats_component = NodePath("../../StatsComponent")
+attack_component = NodePath("../../AttackComponent")
+
 [node name="Statemachine" type="Node" parent="." unique_id=490799941 node_paths=PackedStringArray("initial_state")]
 script = ExtResource("3_51uf3")
 initial_state = NodePath("Idle")
@@ -4699,19 +4710,13 @@ script = ExtResource("17_cu16g")
 idle_state = NodePath("../Idle")
 buffer_time = 10.0
 
-[node name="StateTimer" type="Timer" parent="." unique_id=1290565647]
-process_callback = 0
-one_shot = true
-
-[node name="HUD" parent="." unique_id=1538628718 node_paths=PackedStringArray("stats_component") instance=ExtResource("18_r3gny")]
-stats_component = NodePath("../StatsComponent")
-
 [node name="HealthComponent" parent="." unique_id=673540492 node_paths=PackedStringArray("parent", "stats_component") instance=ExtResource("12_77lvp")]
 parent = NodePath("..")
 stats_component = NodePath("../StatsComponent")
 
-[node name="AttackComponent" parent="." unique_id=1600313668 node_paths=PackedStringArray("equipment_component") instance=ExtResource("12_70prv")]
+[node name="AttackComponent" parent="." unique_id=1600313668 node_paths=PackedStringArray("equipment_component", "stats_component") instance=ExtResource("12_70prv")]
 equipment_component = NodePath("../EquipmentComponent")
+stats_component = NodePath("../StatsComponent")
 
 [node name="EquipmentComponent" parent="." unique_id=48193048 node_paths=PackedStringArray("parent", "attack_component", "right_hand_connection_point") instance=ExtResource("19_cu16g")]
 parent = NodePath("..")
@@ -4726,3 +4731,5 @@ secondary_weapon = ExtResource("21_vxfxm")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1844397, 0)
 
 [connection signal="area_entered" from="HurtBox" to="HurtBox" method="_on_area_entered"]
+
+[editable path="HUD"]

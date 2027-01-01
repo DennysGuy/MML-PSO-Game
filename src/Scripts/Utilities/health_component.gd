@@ -12,6 +12,7 @@ func _ready() -> void:
 	current_health = max_health
 	
 	if parent and parent is Player:
+		current_health = stats_component.player_stats["Max Health"]
 		GameManager.player_health_changed.emit(current_health)
 
 func receive_damage(id : int = 0, damage : int = 0) -> void:

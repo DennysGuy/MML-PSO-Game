@@ -33,7 +33,7 @@ func equip_weapon(weapon_instance : WeaponInstance) -> void:
 	if weapon_data.weapon_type == weapon_data.WEAPON_TYPE.ENERGY_SWORD_SHIELD:
 		weapon.hit_box.parent = parent
 		attack_component.hit_box = weapon_scene.hit_box
-
+	
 @rpc("authority", "call_local", "reliable")
 func swap_weapons() -> void:
 	var stored_weapon : WeaponInstance = equipped_weapon

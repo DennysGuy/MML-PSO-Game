@@ -23,11 +23,69 @@ var player_stats : Dictionary = {
 	"Accuracy": 0,
 }
 
+var player_attributes : Dictionary = {
+	"Strength": 2,
+	"Intellect": 1,
+	"Dexterity": 2,
+	"Luck":1,
+	"Vitality":1
+}
+
+func get_strength_level() -> int:
+	return player_attributes["Strength"]
+
+func get_intellect_level() -> int:
+	return player_attributes["Intellect"]
+
+func get_dex_level() -> int:
+	return player_attributes["Dexterity"]
+	
+func get_luck_level() -> int:
+	return player_attributes["Luck"]
+
+func get_player_name() -> String:
+	return player_stats["Player Name"]
+
+func get_player_level() -> int:
+	return player_stats["Level"]
+
+func get_player_xp() -> String:
+	var xp : String = "[%s/%s]" % [player_stats["Current XP"], player_stats["Needed XP"]]
+	return xp
+
+func get_player_max_health() -> int:
+	return player_stats["Max Health"]
+
+func get_player_ap() -> int:
+	return player_stats["AP"]
+
+func get_player_pdef() -> float:
+	return player_stats["PDEF"]
+
+func get_player_edef() -> float:
+	return player_stats["EDEF"]
+
+func get_player_crit_chance() -> float:
+	return player_stats["Crit Chance"]
+
+func get_player_crit_damage() -> float:
+	return player_stats["Crit Damage"]
+
+func get_player_energy_points() -> int:
+	return player_stats["Energy Points"]
+
+func get_player_swift() -> float:
+	return player_stats["Swift"]
+
+func get_player_accuracy() -> float:
+	return player_stats["Accuracy"]
+
 func award_xp(id : int, amount : int) -> void:
 	player_stats["Current XP"] += amount
 	print("THIS IS CURRENT XP for %s : %s" % [multiplayer.get_remote_sender_id(), player_stats["Current XP"]])
 	if player_stats["Current XP"] >= player_stats["Needed XP"]:
 		player_stats["Level"] += 1
+		player_stats["AP"] += 3
 		player_stats["Current XP"] = abs(float(player_stats["Current XP"] - player_stats["Needed XP"]))
 		player_stats["Needed XP"] = float(BASE_XP_AMOUNT * pow(XP_MULTIPLIER_FACTOR, player_stats["Level"]))
 		#PlayerStats.player_stats["Ability Points"] += 3

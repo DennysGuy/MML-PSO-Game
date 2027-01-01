@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cn2c6pny5tmpp" path="res://src/Scripts/UI/hud.gd" id="1_6dg8j"]
 [ext_resource type="PackedScene" uid="uid://5b0qhitkfupe" path="res://src/Scenes/UI/EnemyHPTracker.tscn" id="2_meia2"]
+[ext_resource type="PackedScene" uid="uid://lcklvqwydd1b" path="res://src/Scenes/UI/StatsPanel.tscn" id="3_khatg"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_meia2"]
 bg_color = Color(1, 0.30616617, 0.48662692, 1)
@@ -27,8 +28,9 @@ corner_radius_bottom_right = 5
 corner_radius_bottom_left = 5
 shadow_color = Color(0, 0, 0, 1)
 
-[node name="HUD" type="CanvasLayer" unique_id=1538628718]
+[node name="HUD" type="CanvasLayer" unique_id=1538628718 node_paths=PackedStringArray("stats_panel")]
 script = ExtResource("1_6dg8j")
+stats_panel = NodePath("StatsPanel")
 
 [node name="HealthBar" type="ProgressBar" parent="." unique_id=636511258]
 offset_left = 18.0
@@ -188,3 +190,6 @@ Dash - Cross/A
 Swap Weapon - Triangle/Y
 Lock On - R3
 Rotate Camera - Right Stick"
+
+[node name="StatsPanel" parent="." unique_id=2066177387 instance=ExtResource("3_khatg")]
+visible = false

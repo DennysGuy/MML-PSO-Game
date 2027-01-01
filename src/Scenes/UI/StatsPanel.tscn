@@ -1,0 +1,285 @@
+[gd_scene format=3 uid="uid://lcklvqwydd1b"]
+
+[ext_resource type="Script" uid="uid://c7oqvehw5ykxw" path="res://src/Scripts/UI/stats_panel.gd" id="1_4dclp"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gif0a"]
+bg_color = Color(1, 0.31626302, 0.44409606, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lbn6v"]
+bg_color = Color(1, 0.6165818, 0.65221196, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hui4y"]
+bg_color = Color(0.68024576, 0, 0.22935843, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_23hfo"]
+bg_color = Color(0, 0.71650445, 0.39906853, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u8oyv"]
+bg_color = Color(0.88833517, 0.8836191, 0, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4cw2s"]
+bg_color = Color(6.256998e-07, 0.46355045, 0.25036654, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_x22fd"]
+bg_color = Color(0.72774094, 0.7262404, 7.70092e-07, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p03x1"]
+bg_color = Color(0.5763076, 0.57315177, 0, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ulb2p"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.1, 0.1, 0.1, 0.3)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4dclp"]
+bg_color = Color(0, 0.76862746, 0.95686275, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pyy8x"]
+bg_color = Color(0.48787326, 0.86389244, 1, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nw0i7"]
+bg_color = Color(2.887845e-06, 0.5380043, 0.67353195, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rd3tw"]
+bg_color = Color(0.99999887, 0.51716924, 0.38064295, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_s8nmq"]
+bg_color = Color(1, 0.7442135, 0.67019016, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qri8q"]
+bg_color = Color(0.92061204, 0.27250275, 9.356618e-05, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+corner_detail = 5
+
+[node name="StatsPanel" type="Panel" unique_id=2066177387]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -148.5
+offset_top = -148.5
+offset_right = 78.0
+offset_bottom = 56.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_4dclp")
+
+[node name="Title" type="Label" parent="." unique_id=1707632800]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -43.0
+offset_top = 6.5
+offset_right = 43.0
+offset_bottom = 29.5
+grow_horizontal = 2
+text = "Stats Panel"
+
+[node name="AbilityPoints" type="Label" parent="." unique_id=1417311993]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -60.0
+offset_top = 37.5
+offset_right = 60.0
+offset_bottom = 60.5
+grow_horizontal = 2
+text = "Ability Points: 3"
+
+[node name="Attributes" type="Label" parent="." unique_id=565602264]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -112.75
+offset_top = -34.25
+offset_right = -6.75
+offset_bottom = 92.75
+grow_horizontal = 2
+grow_vertical = 2
+text = "Strength: 1
+Dexterity: 1
+Luck: 1
+Intellect: 1
+Vitality: 1"
+horizontal_alignment = 2
+
+[node name="ButtonsContainer" type="VBoxContainer" parent="." unique_id=1055190570]
+layout_mode = 0
+offset_left = 172.5
+offset_top = 73.5
+offset_right = 200.5
+offset_bottom = 208.5
+theme_override_constants/separation = 9
+
+[node name="StrengthButton" type="Button" parent="ButtonsContainer" unique_id=2020428969]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_gif0a")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_lbn6v")
+theme_override_styles/hover = SubResource("StyleBoxFlat_hui4y")
+text = "+"
+
+[node name="DexterityButton" type="Button" parent="ButtonsContainer" unique_id=1453091076]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_23hfo")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_u8oyv")
+theme_override_styles/hover = SubResource("StyleBoxFlat_4cw2s")
+text = "+"
+
+[node name="LuckButton" type="Button" parent="ButtonsContainer" unique_id=1433911150]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_x22fd")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_u8oyv")
+theme_override_styles/hover = SubResource("StyleBoxFlat_p03x1")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_ulb2p")
+text = "+"
+
+[node name="IntellectButton" type="Button" parent="ButtonsContainer" unique_id=1581281943]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_4dclp")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pyy8x")
+theme_override_styles/hover = SubResource("StyleBoxFlat_nw0i7")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_ulb2p")
+text = "+"
+
+[node name="VitalityButton" type="Button" parent="ButtonsContainer" unique_id=1607567582]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_rd3tw")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_s8nmq")
+theme_override_styles/hover = SubResource("StyleBoxFlat_qri8q")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_ulb2p")
+text = "+"
+
+[node name="StatsPanel" type="Panel" parent="." unique_id=1146679702]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = 4.0
+offset_right = 274.0
+offset_bottom = 357.5
+grow_horizontal = 0
+
+[node name="Title" type="Label" parent="StatsPanel" unique_id=1135351888]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 23.0
+grow_horizontal = 2
+text = "Stats"
+
+[node name="Stats" type="Label" parent="StatsPanel" unique_id=1471195908]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -104.0
+offset_top = 25.5
+offset_right = 111.0
+offset_bottom = 308.5
+grow_horizontal = 2
+text = "Name: Joseph Galorny
+Level: 1
+XP: [25/250]
+Attack: [10-14]
+Health: [25/100]
+PDEF: 1
+EDEF: 1
+Crit Chance: 10%
+Crit Damage: 150%
+Swift: 1
+Accuracy: 100%"
+
+[connection signal="button_up" from="ButtonsContainer/StrengthButton" to="." method="_on_strength_button_button_up"]
+[connection signal="button_up" from="ButtonsContainer/DexterityButton" to="." method="_on_dexterity_button_button_up"]
+[connection signal="button_up" from="ButtonsContainer/LuckButton" to="." method="_on_luck_button_button_up"]
+[connection signal="button_up" from="ButtonsContainer/IntellectButton" to="." method="_on_intellect_button_button_up"]
+[connection signal="button_up" from="ButtonsContainer/VitalityButton" to="." method="_on_vitality_button_button_up"]
