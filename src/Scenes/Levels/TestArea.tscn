@@ -3,7 +3,6 @@
 [ext_resource type="PackedScene" uid="uid://q6gc1byic2et" path="res://src/Scenes/Levels/TestEnemy.tscn" id="1_juh6u"]
 [ext_resource type="Script" uid="uid://4pcruxct074w" path="res://src/Scripts/test_area.gd" id="1_qq7ux"]
 [ext_resource type="PackedScene" uid="uid://drx58fkpskde6" path="res://Assets/Graphics/Models/Terrain_1.fbx" id="3_qq7ux"]
-[ext_resource type="PackedScene" uid="uid://dufcquqshupon" path="res://src/Scenes/UI/HUD.tscn" id="4_jnk1f"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ype1p"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -29,12 +28,6 @@ environment = SubResource("Environment_qq7ux")
 
 [node name="TestEnemy" parent="." unique_id=753753743 instance=ExtResource("1_juh6u")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.970942, -0.18079877, 13.19212)
-
-[node name="TestEnemy2" parent="." unique_id=565088506 instance=ExtResource("1_juh6u")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.19836, -0.18079877, 17.250072)
-
-[node name="TestEnemy3" parent="." unique_id=728134989 instance=ExtResource("1_juh6u")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.873722, -0.18079877, 3.117505)
 
 [node name="TestEnemy4" parent="." unique_id=1700666558 instance=ExtResource("1_juh6u")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.970942, -0.18079877, -104.9812)
@@ -71,8 +64,6 @@ transform = Transform3D(1, 0, 0, 0, 1, -4.3711392e-08, 0, 4.3711392e-08, 1, 6.34
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Terrain_1/Terrain_1/StaticBody3D" unique_id=1088101310]
 shape = SubResource("ConcavePolygonShape3D_qq7ux")
-
-[node name="HUD" parent="." unique_id=1538628718 instance=ExtResource("4_jnk1f")]
 
 [node name="ProjectileMultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=576401614]
 _spawnable_scenes = PackedStringArray("uid://b0e5xduv4d4ak")

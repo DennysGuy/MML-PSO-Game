@@ -17,9 +17,11 @@ const MIN_DISTANCE_TO_PLAYER : int = 1.5
 
 @export var enemy_name : String
 @export var max_radius : int
+@export var xp : int
 
 @onready var chase_speed : float = move_speed * 2
 
+var last_player_id : int
 
 func _ready() -> void:
 	super()
@@ -56,7 +58,6 @@ func check_if_player_in_range() -> bool:
 	#
 	#return false
 
-
 func play_hit_flash() -> void:
 
 	# Get the base material (shared)
@@ -75,7 +76,7 @@ func _on_player_detector_body_entered(body: Node3D) -> void:
 		player = body
 		state_machine.change_state(roar)
 
-func play_hurt_squish(current_health : int) -> void:
+func play_hurt_squish(current_health : int, damage : int) -> void:
 	hurt_squish.rpc()
 
 @rpc("any_peer","call_local","reliable")

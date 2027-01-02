@@ -5,6 +5,7 @@ class_name PlayerHurt extends State
 func enter() -> void:
 	parent.play_animation(&"Hurt")
 	parent.state_timer.wait_time = 0.5
+	parent.camera.start_shake(0.8)
 	parent.state_timer.start()
 	parent.can_hurt = false
 	

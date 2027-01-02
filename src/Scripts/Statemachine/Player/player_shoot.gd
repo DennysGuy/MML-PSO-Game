@@ -8,7 +8,7 @@ func enter() -> void:
 	parent.state_timer.wait_time = 0.3
 	parent.state_timer.start()
 	buffer_timer = buffer_time
-	GameManager.current_energy -= parent.equipped_weapon.weapon_data.energy_consumption
+	GameManager.current_energy -= parent.equipment_component.equipped_weapon.weapon_data.energy_consumption
 	GameManager.energy_depleted.emit()
 	if !parent.locked_on_enemy:
 		parent.model.rotation.y = atan2(parent.last_movement_direction.x,parent.last_movement_direction.z)
@@ -34,7 +34,7 @@ func process_physics(_delta: float) -> State:
 	
 	if parent.state_timer.time_left <= 0:
 		
-		if relevant_button_pressed and GameManager.current_energy >= parent.equipped_weapon.weapon_data.energy_consumption:
+		if relevant_button_pressed and GameManager.current_energy >= parent.equipment_component.equipped_weapon.weapon_data.energy_consumption:
 			parent.play_animation(&"Idle")
 			return self
 		

@@ -2,10 +2,10 @@ class_name BasicEnemyAttackRecovery extends State
 
 @export var attack_state : State
 @export var patrol_state : State
-
+@export var recovery_time : float = 1.0
 func enter() -> void:
 	parent.play_animation(&"idle werewolf")
-	parent.timer.wait_time = 1.0
+	parent.timer.wait_time = recovery_time
 	parent.timer.start()
 
 func exit() -> void:

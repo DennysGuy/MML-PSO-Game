@@ -7,14 +7,15 @@ class_name PlayerSwordSwing2 extends State
 var dash_direction : Vector3
 func enter() -> void:
 	parent.can_swap_weapons = false
-	parent.animation_player.speed_scale = 1.5
+	parent.animation_player.speed_scale = 1.0
+	parent.camera.start_shake(0.2)
 	parent.set_dash_buffer_time()
 	parent.attack_component.start_attack()
 	buffer_timer = buffer_time
-	parent.play_animation(&"Swing2")
+	parent.play_animation(&"SwingCyclone")
 	parent.state_timer.wait_time = parent.animation_player.current_animation_length
 	parent.state_timer.start()
-	parent.weapon_scene.enable_trail()
+	parent.equipment_component.weapon_scene.enable_trail()
 	if !parent.locked_on_enemy:
 		parent.model.rotation.y = atan2(parent.last_movement_direction.x,parent.last_movement_direction.z)
 	else:
@@ -22,7 +23,7 @@ func enter() -> void:
 		
 	dash_direction = parent.model.transform.basis.z
 func exit() -> void:
-	parent.weapon_scene.disable_trail()
+	parent.equipment_component.weapon_scene.disable_trail()
 	buffer_time = 5.0
 	parent.animation_player.speed_scale = 1.0
 	parent.attack_component.finish_attack()

@@ -4,6 +4,7 @@ class_name PlayerRun extends State
 @export var dash_state : State
 @export var sword_swing_1 : State
 @export var shoot_state : State
+@export var sprint_state : State
 
 var deceleration : float = 10.0
 
@@ -22,10 +23,13 @@ func process_frame(_delta: float) -> State:
 
 func process_physics(_delta: float) -> State:
 	if Input.is_action_just_pressed("main_weapon_attack"):
-		if parent.equipped_weapon.weapon_data.weapon_type == WeaponData.WEAPON_TYPE.ENERGY_SWORD_SHIELD:
+		if parent.equipment_component.equipped_weapon.weapon_data.weapon_type == WeaponData.WEAPON_TYPE.ENERGY_SWORD_SHIELD:
 			return sword_swing_1
-		elif parent.equipped_weapon.weapon_data.weapon_type == WeaponData.WEAPON_TYPE.PLASMA_PISTOL and GameManager.current_energy >= parent.equipped_weapon.weapon_data.energy_consumption:
+		elif parent.equipment_component.equipped_weapon.weapon_data.weapon_type == WeaponData.WEAPON_TYPE.PLASMA_PISTOL and GameManager.current_energy >= parent.equipment_component.equipped_weapon.weapon_data.energy_consumption:
 			return shoot_state
+	
+	if Input.is_action_just_pressed("sprint"):
+		return sprint_state
 	
 	if Input.is_action_just_pressed("jump"):
 		return dash_state

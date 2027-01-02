@@ -7,9 +7,10 @@ var dash_direction : Vector3
 func enter() -> void:
 	parent.can_swap_weapons = false
 	parent.animation_player.speed_scale = 1.5
+	parent.camera.start_shake(0.2)
 	parent.set_dash_buffer_time()
 	parent.attack_component.start_attack()
-	parent.weapon_scene.enable_trail()
+	parent.equipment_component.weapon_scene.enable_trail()
 	buffer_timer = buffer_time
 	parent.play_animation(&"swing3")
 	parent.state_timer.wait_time = parent.animation_player.current_animation_length
@@ -23,7 +24,7 @@ func enter() -> void:
 	dash_direction = parent.model.transform.basis.z
 	
 func exit() -> void:
-	parent.weapon_scene.disable_trail()
+	parent.equipment_component.weapon_scene.disable_trail()
 	buffer_time = 5.0
 	parent.animation_player.speed_scale = 1.0
 	parent.attack_component.finish_attack()

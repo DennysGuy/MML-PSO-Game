@@ -9,6 +9,8 @@ func enter() -> void:
 	parent.can_hurt = false
 	parent.collision_shape_3d.disabled = true
 	parent.is_dead = true
+	var player_id : int = parent.last_player_id
+	GameManager.request_xp_reward.rpc(player_id, parent.xp)
 
 func exit() -> void:
 	pass

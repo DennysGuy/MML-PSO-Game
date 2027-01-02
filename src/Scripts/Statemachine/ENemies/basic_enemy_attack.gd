@@ -24,6 +24,7 @@ func process_physics(_delta: float) -> State:
 	if parent.timer.time_left <= 0:
 		if parent.player and parent.player.is_dead:
 			parent.player = null
+			parent.aggrod = false
 			return patrol_state
 		
 		if !parent.check_if_player_in_range():

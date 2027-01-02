@@ -1,12 +1,10 @@
 [gd_scene format=3 uid="uid://b0e5xduv4d4ak"]
 
 [ext_resource type="Script" uid="uid://cdayfhjilaaee" path="res://src/Scripts/Weapons/plasma_bullet.gd" id="1_nvtpp"]
+[ext_resource type="PackedScene" uid="uid://c6avdccs8iyd3" path="res://src/Scenes/Utilities/HitBox.tscn" id="2_7mfhq"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_oq1um"]
 albedo_color = Color(3.080368e-06, 0.8814822, 0.87006354, 1)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_nvtpp"]
-size = Vector3(0.30126953, 0.288208, 0.30570984)
 
 [sub_resource type="Curve" id="Curve_8u7yl"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
@@ -23,6 +21,12 @@ properties/2/path = NodePath(".:visible")
 properties/2/spawn = true
 properties/2/replication_mode = 1
 
+[sub_resource type="SphereShape3D" id="SphereShape3D_7mfhq"]
+radius = 0.42560023
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_63qj2"]
+radius = 0.4292338
+
 [node name="PlasmaBullet" type="Node3D" unique_id=270491683]
 script = ExtResource("1_nvtpp")
 speed = 60.0
@@ -30,14 +34,6 @@ speed = 60.0
 [node name="CSGSphere3D" type="CSGSphere3D" parent="." unique_id=1053502623]
 material_override = SubResource("StandardMaterial3D_oq1um")
 radius = 0.12265963
-
-[node name="Area3D" type="Area3D" parent="." unique_id=1944179760]
-collision_layer = 12
-collision_mask = 12
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=39485997]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.004638672, 0.008728027, -0.0012588501)
-shape = SubResource("BoxShape3D_nvtpp")
 
 [node name="Trail3D" type="Trail3D" parent="." unique_id=1492653802]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.01728049)
@@ -50,4 +46,17 @@ color = Color(0.56811154, 1, 0.9371993, 1)
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1190113459]
 replication_config = SubResource("SceneReplicationConfig_nvtpp")
 
+[node name="HitBox" parent="." unique_id=1102678343 instance=ExtResource("2_7mfhq")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HitBox" unique_id=1889500811]
+shape = SubResource("SphereShape3D_7mfhq")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=860852016]
+collision_layer = 12
+collision_mask = 12
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=627607159]
+shape = SubResource("SphereShape3D_63qj2")
+
+[connection signal="area_entered" from="HitBox" to="HitBox" method="_on_area_entered"]
 [connection signal="area_entered" from="Area3D" to="." method="_on_area_3d_area_entered"]

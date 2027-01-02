@@ -15,16 +15,15 @@ func _ready() -> void:
 		for id in GameManager.player_ids:
 			create_player(id)
 
-
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
-
 
 func create_player(id:int) -> void:
 	var player : Player = preload("uid://8jr05jbtgoba").instantiate()
 	player.name = str(id)
 	player.set_multiplayer_authority(id)
+	GameManager.register_player(id, player)
 	%Players.add_child(player)
 
 func spawn_bullet(player : Player, pos : Vector3, direction : Vector3, rot : Vector3) -> void:
