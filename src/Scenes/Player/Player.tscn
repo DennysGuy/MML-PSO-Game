@@ -4640,7 +4640,7 @@ one_shot = true
 [node name="HUD" parent="." unique_id=1538628718 node_paths=PackedStringArray("stats_component") instance=ExtResource("18_r3gny")]
 stats_component = NodePath("../StatsComponent")
 
-[node name="StatsPanel" parent="HUD" index="9" unique_id=2066177387 node_paths=PackedStringArray("stats_component", "attack_component")]
+[node name="StatsPanel" parent="HUD" index="10" unique_id=2066177387 node_paths=PackedStringArray("stats_component", "attack_component")]
 stats_component = NodePath("../../StatsComponent")
 attack_component = NodePath("../../AttackComponent")
 

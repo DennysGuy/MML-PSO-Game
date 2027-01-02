@@ -24,11 +24,13 @@ func update_attributes() -> void:
 	Dexterity: %s
 	Luck: %s
 	Intellect: %s
+	Vitality: %s
 	''' % [
 		stats_component.get_strength_level(),
 		stats_component.get_dex_level(),
 		stats_component.get_luck_level(),
-		stats_component.get_intellect_level()
+		stats_component.get_intellect_level(),
+		stats_component.get_vitality_level()
 	]
 
 func update_stats() -> void:
@@ -97,4 +99,5 @@ func _on_vitality_button_button_up() -> void:
 	stats_component.player_attributes["Vitality"] += 1
 	stats_component.player_stats["Max Health"] += 50
 	stats_component.player_stats["AP"] -= 1
+	stats_component.health_changed.emit(stats_component.player_stats["Max Health"],stats_component.player_stats["Max Health"])
 	update_panel()

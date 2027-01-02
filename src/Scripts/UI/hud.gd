@@ -5,6 +5,7 @@ class_name HUD extends CanvasLayer
 @onready var xp_bar: ProgressBar = $XPBar
 @export var stats_component : StatsComponent
 @onready var level_label: Label = $LevelLabel
+@onready var hp_count: Label = $HPCount
 
 @export var stats_panel : StatsPanel
 
@@ -16,7 +17,7 @@ func _ready() -> void:
 	if is_multiplayer_authority():
 		stats_component.health_changed.connect(update_health_bar)
 		stats_component.xp_awarded.connect(update_xp_bar)
-	update_health_bar(stats_component.player_stats["Max Health"])
+	update_health_bar(stats_component.player_stats["Max Health"],stats_component.player_stats["Max Health"])
 	update_xp_bar(0)
 	
 	stats_panel.stats_component = stats_component
@@ -43,8 +44,10 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("open_stats_panel"):
 		toggle_stats_panel()
 
-func update_health_bar(value : int) -> void:
+func update_health_bar(value : int, max_health : int) -> void:
+	health_bar.max_value = max_health
 	health_bar.value = value
+	hp_count.text = "[%s/%s]" % [value,max_health]
 
 func update_energy_bar() -> void:
 	energy_bar.value = GameManager.current_energy
@@ -55,16 +58,14 @@ func update_xp_bar(amount : int) -> void:
 	
 	level_label.text = "Level %s [%s/%s]" % [stats_component.player_stats["Level"], stats_component.player_stats["Current XP"], stats_component.player_stats["Needed XP"]]
 	
-	
-	
 func toggle_stats_panel() -> void:
-	stats_panel_showing = !stats_panel_showing
-	
 	if stats_panel_showing:
 		stats_panel.hide()
 	else:
 		stats_panel.update_panel()
 		stats_panel.show()
+	
+	stats_panel_showing = !stats_panel_showing
 
 	
 	

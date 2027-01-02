@@ -73,6 +73,14 @@ offset_right = 71.0
 offset_bottom = 37.0
 text = "Health"
 
+[node name="HPCount" type="Label" parent="." unique_id=1346365665]
+offset_left = 581.0
+offset_top = 14.0
+offset_right = 732.0
+offset_bottom = 37.0
+text = "[50/100]"
+horizontal_alignment = 2
+
 [node name="Label2" type="Label" parent="." unique_id=1801646424]
 offset_left = 19.0
 offset_top = 69.0

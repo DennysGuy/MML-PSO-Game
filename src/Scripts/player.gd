@@ -75,7 +75,7 @@ func _physics_process(delta: float) -> void:
 	
 	if Input.is_action_just_pressed("lock_on"):
 		if !locked_on_enemy:
-			choose_lock_on_target()
+			choose_lock_on_target(null)
 		else:
 			locked_on_enemy.lock_on_pointer.hide()
 			locked_on_enemy = null
@@ -141,7 +141,7 @@ func set_lock_on_camera(delta: float) -> void:
 	5.0 * delta
 	)
 
-func choose_lock_on_target(enemy : TestEnemy = null) -> void:
+func choose_lock_on_target(enemy : TestEnemy) -> void:
 	
 	if get_tree().get_nodes_in_group("Enemies").is_empty():
 		return
@@ -258,6 +258,7 @@ func check_if_is_locked_on_enemy(enemy : TestEnemy) -> void:
 
 func enemy_died(enemy : TestEnemy) -> void:
 	if locked_on_enemy and locked_on_enemy == enemy:
+		locked_on_enemy = null
 		GameManager.lock_on_released.emit()
 
 

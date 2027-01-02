@@ -23,6 +23,9 @@ func receive_damage(id : int = 0, damage : int = 0) -> void:
 	if parent.is_dead:
 		return
 	
+	#if !multiplayer.is_server():
+	#	return
+	
 	current_health -= damage
 	
 	current_health = maxi(current_health, 0)
@@ -30,7 +33,7 @@ func receive_damage(id : int = 0, damage : int = 0) -> void:
 	damage_applied.emit(current_health,damage)
 	
 	if parent and parent is Player:
-		stats_component.health_changed.emit(current_health)
+		stats_component.health_changed.emit(current_health, stats_component.get_player_max_health())
 	
 	if parent and parent is TestEnemy:
 		parent.last_player_id = id
@@ -38,5 +41,7 @@ func receive_damage(id : int = 0, damage : int = 0) -> void:
 		if current_health <= 0:
 			GameManager.enemy_died.emit(parent)
 		else:
+			print("This is sender id: %s" % id)
+			print("REMAINING HEALTH %s" % current_health)
 			GameManager.enemy_hurt.emit(parent)
 	
