@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://c6avdccs8iyd3" path="res://src/Scenes/Utilities/HitBox.tscn" id="1_7wcg5"]
 [ext_resource type="Script" uid="uid://dy77psghg5gt3" path="res://src/Scripts/Weapons/basic_sword.gd" id="1_ax6lw"]
 [ext_resource type="PackedScene" uid="uid://c45pbhsfu76xl" path="res://Assets/Graphics/PSX Sword/GLB/sword_psx.glb" id="2_8u7yl"]
+[ext_resource type="PackedScene" uid="uid://dpp3mbxtndjry" path="res://src/Scenes/Weapons/SwordTrail.tscn" id="4_44v4k"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_wucfe"]
 radius = 0.18701172
@@ -28,13 +29,7 @@ monitoring = false
 transform = Transform3D(1.0000033, 3.7252903e-07, 4.3958426e-07, -1.4901161e-07, 1.0000019, 1.7881393e-07, 2.9802322e-08, -7.4505806e-07, 1.0000002, 5.9604645e-08, 0.22007859, -2.9802322e-07)
 shape = SubResource("CapsuleShape3D_wucfe")
 
-[node name="Trail3D" type="Trail3D" parent="." unique_id=1253983737]
+[node name="Trail3D" parent="." unique_id=1547583500 instance=ExtResource("4_44v4k")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.026440859, 0, 0.702019)
-custom_aabb = AABB(-0.534, -0.534, -0.534, 1.068, 1.068, 1.068)
-emitting = false
-width = 0.534
-color = Color(1, 0.688, 0.61, 0.5058824)
-tiling_mode = 0
-min_section_length = 0.42
 
 [connection signal="area_entered" from="HitBox" to="HitBox" method="_on_area_entered"]

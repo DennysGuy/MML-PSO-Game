@@ -70,6 +70,8 @@ func update_stats_button_container() -> void:
 
 func _on_strength_button_button_up() -> void:
 	stats_component.player_attributes["Strength"] += 1
+	stats_component.player_stats["PDEF"] += 1
+	stats_component.player_stats["Crit Damage"] += 0.05
 	stats_component.player_stats["AP"] -= 1
 	update_panel()
 
@@ -80,11 +82,14 @@ func _on_dexterity_button_button_up() -> void:
 
 func _on_luck_button_button_up() -> void:
 	stats_component.player_attributes["Luck"] += 1
+	stats_component.player_stats["Crit Chance"] += 0.05
+	stats_component.player_stats["Accuracy"] += 0.05
 	stats_component.player_stats["AP"] -= 1
 	update_panel()
 
 func _on_intellect_button_button_up() -> void:
 	stats_component.player_attributes["Intellect"] += 1
+	stats_component.player_stats["EDEF"] += 1
 	stats_component.player_stats["AP"] -= 1
 	update_panel()
 
@@ -97,7 +102,7 @@ func update_panel() -> void:
 
 func _on_vitality_button_button_up() -> void:
 	stats_component.player_attributes["Vitality"] += 1
-	stats_component.player_stats["Max Health"] += 50
+	stats_component.player_stats["Max Health"] += 25
 	stats_component.player_stats["AP"] -= 1
 	stats_component.health_changed.emit(stats_component.player_stats["Max Health"],stats_component.player_stats["Max Health"])
 	update_panel()

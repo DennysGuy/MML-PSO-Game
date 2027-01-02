@@ -47,7 +47,3 @@ func _on_area_entered(area: Area3D) -> void:
 		
 		damage = parent.attack_component.calculate_damage()
 		area.receive_damage(0,damage)
-	
-
-
-	

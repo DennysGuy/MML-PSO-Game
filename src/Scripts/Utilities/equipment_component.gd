@@ -30,7 +30,7 @@ func equip_weapon(weapon_instance : WeaponInstance) -> void:
 		
 		right_hand_connection_point.add_child(weapon)
 	
-	if weapon_data.weapon_type == weapon_data.WEAPON_TYPE.ENERGY_SWORD_SHIELD:
+	if weapon_data.weapon_type == weapon_data.WEAPON_TYPE.ENERGY_SWORD_SHIELD or weapon_data.weapon_type == weapon_data.WEAPON_TYPE.LONG_SWORD:
 		weapon.hit_box.parent = parent
 		attack_component.hit_box = weapon_scene.hit_box
 	

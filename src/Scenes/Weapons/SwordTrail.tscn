@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://dpp3mbxtndjry"]
+
+[node name="Trail3D" type="Trail3D" unique_id=1547583500]
+custom_aabb = AABB(-0.534, -0.534, -0.534, 1.068, 1.068, 1.068)
+emitting = false
+width = 0.534
+color = Color(1, 0.688, 0.61, 0.5058824)
+tiling_mode = 0
+min_section_length = 0.42

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://biqbc5p5wkp7y"]
+
+[ext_resource type="Script" uid="uid://o0ca7r0y5wb0" path="res://src/Resources/weapon_data.gd" id="1_qieg8"]
+[ext_resource type="PackedScene" uid="uid://bsvtss7q36d38" path="res://src/Scenes/Weapons/Basic2HSword.tscn" id="2_4mo8m"]
+
+[resource]
+script = ExtResource("1_qieg8")
+weapon_name = "Basic 2H Sword"
+weapon_level = 1
+weapon_description = "A slow but heavy hitting large sword"
+weapon_type = 2
+weapon_scene = ExtResource("2_4mo8m")
+attack_damage = 12
+stagger_chance = 0.3
+accuracy = 0.8
+scale_multiplier = 1.3
+metadata/_custom_type_script = "uid://o0ca7r0y5wb0"

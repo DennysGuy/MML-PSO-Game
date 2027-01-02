@@ -39,7 +39,7 @@ func process_physics(_delta: float) -> State:
 		parent.velocity.z = dash_direction.z * parent.dash_speed
 	else:
 		if relevant_button_pressed:
-			if parent.equipment_component.equipped_weapon.weapon_data.weapon_type == WeaponData.WEAPON_TYPE.ENERGY_SWORD_SHIELD:
+			if parent.equipment_component.equipped_weapon.weapon_data.weapon_type == WeaponData.WEAPON_TYPE.ENERGY_SWORD_SHIELD or parent.equipment_component.equipped_weapon.weapon_data.weapon_type == WeaponData.WEAPON_TYPE.LONG_SWORD:
 				return sword_swing_1
 			elif parent.equipment_component.equipped_weapon.weapon_data.weapon_type == WeaponData.WEAPON_TYPE.PLASMA_PISTOL and GameManager.current_energy >= parent.equipment_component.equipped_weapon.weapon_data.energy_consumption:
 				return shoot_state

@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://bsvtss7q36d38"]
+
+[ext_resource type="Script" uid="uid://dy77psghg5gt3" path="res://src/Scripts/Weapons/basic_sword.gd" id="1_a84rl"]
+[ext_resource type="PackedScene" uid="uid://b527fayckdbyo" path="res://Assets/Graphics/Models/low_poly_psx_sword.glb" id="1_rbfur"]
+[ext_resource type="PackedScene" uid="uid://c6avdccs8iyd3" path="res://src/Scenes/Utilities/HitBox.tscn" id="3_oxm6s"]
+[ext_resource type="PackedScene" uid="uid://dpp3mbxtndjry" path="res://src/Scenes/Weapons/SwordTrail.tscn" id="4_0gye0"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_0gye0"]
+radius = 0.25
+height = 1.6896973
+
+[node name="Basic2HSword" type="Node3D" unique_id=1358864822 node_paths=PackedStringArray("hit_box")]
+script = ExtResource("1_a84rl")
+hit_box = NodePath("HitBox")
+
+[node name="Sketchfab_Scene" parent="." unique_id=750924754 instance=ExtResource("1_rbfur")]
+transform = Transform3D(0.05302469, -1.7352342e-08, -0.44686505, -0.44686505, -1.9533092e-08, -0.05302469, -1.7352342e-08, 0.45, -1.9533092e-08, 0.024795175, 0, -0.44343516)
+
+[node name="HitBox" parent="." unique_id=1102678343 instance=ExtResource("3_oxm6s")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.0763822)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HitBox" unique_id=1717079445]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -2.4064741e-09, 0.05505371)
+shape = SubResource("CapsuleShape3D_0gye0")
+
+[node name="Trail3D" parent="." unique_id=1547583500 instance=ExtResource("4_0gye0")]
+transform = Transform3D(1, 0, 0, 0, 0.0028686821, -0.9999959, 0, 0.9999959, 0.0028686821, 0, 0.023069143, 0.98983264)
+custom_aabb = AABB(-1.184, -1.184, -1.184, 2.368, 2.368, 2.368)
+width = 1.184
+
+[connection signal="area_entered" from="HitBox" to="HitBox" method="_on_area_entered"]
